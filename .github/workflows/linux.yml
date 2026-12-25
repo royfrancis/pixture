@@ -1,25 +1,47 @@
 ## GITHUB ACTION FOR R PACKAGE
-## Build, check, test, code coverage on ubuntu and windows
-## Runs on any pushed branch but only when a tag starting with v is pushed
+## Build, check, test, code coverage on Linux, and tests of the JavaScript
+## Runs when a tag starting with v is pushed, on pull requests, or manually
+## The check on Windows is in windows.yml
 ## Required secrets: CODECOV_TOKEN
 
-name: r-cmd-check
+name: linux
 on:
   workflow_dispatch:
   push:
     tags:
       - v*
+  pull_request:
+
+permissions: read-all
+
+env:
+  GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+  R_KEEP_PKG_SOURCE: yes
 
 jobs:
+  javascript:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tests/js
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+
   linux:
-    name: ubuntu
-    runs-on: "ubuntu-latest"
+    runs-on: ubuntu-latest
+    name: ubuntu-latest (${{ matrix.r }})
     strategy:
       fail-fast: false
       matrix:
-        r: [4.4,4.5]
+        r: ['release', 'oldrel-1', 'oldrel-2']
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
+      - uses: quarto-dev/quarto-actions/setup@v2
       - uses: r-lib/actions/setup-r@v2
         with:
           r-version: ${{matrix.r}}
@@ -42,6 +64,9 @@ jobs:
             any::covr
           needs: check
 
+      - name: Compare copies
+        run: Rscript -e 'testthat::test_file("tests/testthat/test-copies.R", desc = "Code of the demo apps is the same in the article", stop_on_failure = TRUE)'
+
       - name: R CMD check
         uses: r-lib/actions/check-r-package@v2
         with:
@@ -50,36 +75,7 @@ jobs:
           check-dir: '"check"'
 
       - name: Code coverage
-        if: matrix.r == '4.5'
+        if: matrix.r == 'release'
         env:
           CODECOV_TOKEN: ${{ secrets.CODECOV_TOKEN }}
-        run: Rscript -e 'covr::codecov(token="${{ secrets.CODECOV_TOKEN }}",quiet=FALSE)'
-
-  windows:
-    runs-on: windows-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        r: [4.4,4.5]
-    steps:
-      - uses: actions/checkout@v5
-      - uses: r-lib/actions/setup-r@v2
-        with:
-          r-version: ${{matrix.r}}
-
-      - name: Install dependencies
-        uses: r-lib/actions/setup-r-dependencies@v2
-        with:
-          cache-version: 2
-          extra-packages: |
-            any::rcmdcheck
-            any::pkgdepends
-            any::covr
-          needs: check
-
-      - name: R CMD check
-        uses: r-lib/actions/check-r-package@v2
-        with:
-          args: 'c("--no-manual", "--as-cran")'
-          error-on: '"warning"'
-          check-dir: '"check"'
+        run: Rscript -e 'covr::codecov(quiet=FALSE)'

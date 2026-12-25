@@ -1,0 +1,50 @@
+## Recipe for rattler-build of the conda package r-pixture (noarch, pure R)
+## The version is taken from DESCRIPTION using the environment variable
+## PIXTURE_VERSION, which is set by .github/workflows/pixi.yml.
+## To build locally from the root of the repository:
+##   PIXTURE_VERSION=$(sed -n 's/^Version: *//p' DESCRIPTION) \
+##     pixi exec rattler-build build --recipe conda.recipe -c conda-forge
+
+schema_version: 1
+
+context:
+  name: pixture
+  version: ${{ env.get("PIXTURE_VERSION") }}
+
+package:
+  name: r-${{ name }}
+  version: ${{ version }}
+
+source:
+  path: ..
+
+build:
+  number: 0
+  noarch: generic
+  script: R CMD INSTALL .
+
+requirements:
+  host:
+    - r-base >=4.0
+    - r-htmlwidgets
+  run:
+    - r-base >=4.0
+    - r-htmlwidgets
+  # r-base limits packages to the minor version of R that they are built with. This
+  # package has no compiled code, so only the lower limit above is needed
+  ignore_run_exports:
+    by_name:
+      - r-base
+
+tests:
+  - script:
+      - Rscript -e "library(pixture)"
+      - Rscript -e "x <- pixture::pixgallery('a.jpg', layout = 'carousel'); stopifnot(inherits(x, 'htmlwidget'))"
+
+about:
+  homepage: https://royfrancis.github.io/pixture
+  repository: https://github.com/royfrancis/pixture
+  documentation: https://royfrancis.github.io/pixture
+  license: GPL-3.0-or-later
+  license_file: LICENSE.md
+  summary: Responsive HTML Image Gallery

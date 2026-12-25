@@ -1,0 +1,62 @@
+## GITHUB ACTION FOR R PACKAGE
+## Build the conda package (noarch, pure R) with rattler-build and upload it to prefix.dev
+## Recipe: conda.recipe/recipe.yaml; the version is read from DESCRIPTION
+## Upload runs on v* tag pushes, or on a manual run with `upload` ticked. A manual run with
+## `upload` unticked only builds. When the ref is a tag it must match the DESCRIPTION version;
+## a manual run from a branch uploads whatever version DESCRIPTION has. prefix.dev won't
+## overwrite a version, so bump DESCRIPTION before uploading again.
+## Upload uses a prefix.dev API key. Required secret: PREFIX_API_KEY (a key with read/write
+## access to the channel, created under Settings > API keys on prefix.dev). The channel is
+## royfrancis/pixture, written <namespace>/<channel> (https://prefix.dev/royfrancis/pixture).
+## Override it with the repo variable PREFIX_CHANNEL.
+
+name: pixi
+on:
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: Upload the built package to prefix.dev
+        type: boolean
+        default: false
+  push:
+    tags:
+      - v*
+
+permissions:
+  contents: read
+
+env:
+  PREFIX_CHANNEL: ${{ vars.PREFIX_CHANNEL || 'royfrancis/pixture' }}
+
+jobs:
+  pixi-build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Read package version
+        run: |
+          version=$(sed -n 's/^Version: *//p' DESCRIPTION)
+          test -n "$version"
+          echo "PIXTURE_VERSION=$version" >> "$GITHUB_ENV"
+
+      - name: Check tag matches package version
+        if: github.ref_type == 'tag' && (github.event_name == 'push' || inputs.upload)
+        run: |
+          if [ "$GITHUB_REF_NAME" != "v$PIXTURE_VERSION" ]; then
+            echo "::error::Tag '$GITHUB_REF_NAME' is not 'v$PIXTURE_VERSION' (the DESCRIPTION version); refusing to upload"
+            exit 1
+          fi
+
+      - name: Build conda package
+        uses: prefix-dev/rattler-build-action@v0.2.39
+        with:
+          recipe-path: conda.recipe/recipe.yaml
+          build-args: -c conda-forge
+
+      - name: Upload to prefix.dev
+        if: github.event_name == 'push' || inputs.upload
+        env:
+          PREFIX_API_KEY: ${{ secrets.PREFIX_API_KEY }}
+        run: rattler-build upload prefix --channel "$PREFIX_CHANNEL" output/noarch/*.conda

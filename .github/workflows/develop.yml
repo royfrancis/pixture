@@ -1,8 +1,8 @@
 ## GITHUB ACTION FOR R PACKAGE
 ## Build, check, test on ubuntu and windows
-## Runs on any branch develop for any push
+## Runs on any push to branch develop, or manually
 
-name: r-cmd-check
+name: r-cmd-check-develop
 on:
   workflow_dispatch:
   push:
@@ -10,15 +10,29 @@ on:
       - develop
 
 jobs:
+  javascript:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: tests/js
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - run: npm ci
+      - run: npm test
+
   linux:
     name: ubuntu
     runs-on: "ubuntu-latest"
     strategy:
       fail-fast: false
       matrix:
-        r: [4.4,4.5]
+        r: ['release', 'oldrel-1', 'oldrel-2']
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
+      - uses: quarto-dev/quarto-actions/setup@v2
       - uses: r-lib/actions/setup-r@v2
         with:
           r-version: ${{matrix.r}}
@@ -40,6 +54,9 @@ jobs:
             any::pkgdepends
           needs: check
 
+      - name: Compare copies
+        run: Rscript -e 'testthat::test_file("tests/testthat/test-copies.R", desc = "Code of the demo apps is the same in the article", stop_on_failure = TRUE)'
+
       - name: R CMD check
         uses: r-lib/actions/check-r-package@v2
         with:
@@ -52,9 +69,10 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        r: [4.4,4.5]
+        r: ['release', 'oldrel-1', 'oldrel-2']
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v6
+      - uses: quarto-dev/quarto-actions/setup@v2
       - uses: r-lib/actions/setup-r@v2
         with:
           r-version: ${{matrix.r}}
@@ -67,6 +85,11 @@ jobs:
             any::rcmdcheck
             any::pkgdepends
           needs: check
+
+      # Quarto does not see the temporary library in which the package is installed
+      # to build the vignettes on Windows. R.exe since R is an alias in PowerShell
+      - name: Install package for vignettes
+        run: R.exe CMD INSTALL .
 
       - name: R CMD check
         uses: r-lib/actions/check-r-package@v2
