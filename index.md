@@ -41,9 +41,12 @@ There are several ways to install **pixture**: from GitHub, from [r-universe](ht
 - Install with [pixi](https://pixi.sh) from the [prefix.dev channel](https://prefix.dev/channels/@royfrancis/pixture/packages/r-pixture):
 
   ```sh
+  pixi init
   pixi workspace channel add --prepend https://prefix.dev/royfrancis/pixture
   pixi add r-pixture
   ```
+
+  Skip `pixi init` if the folder already has a pixi workspace.
 
 - Install with [conda](https://docs.conda.io) from the [prefix.dev channel](https://prefix.dev/channels/@royfrancis/pixture/packages/r-pixture):
 
