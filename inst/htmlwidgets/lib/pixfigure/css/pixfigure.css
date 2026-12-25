@@ -1,5 +1,20 @@
 /* css styles for pixfigure */
 
+/* the unit cqw is relative to the width of this element */
+.pixfigure-wrapper-percent {
+  container-type: inline-size;
+  margin: 1em 0;
+}
+
+/* the margins inside this element are not combined with the margins around it */
+.pixfigure-wrapper-percent > .pixfigure:first-child {
+  margin-top: 0;
+}
+
+.pixfigure-wrapper-percent > .pixfigure:last-child {
+  margin-bottom: 0;
+}
+
 .pixfigure {
   width: 100%;
   margin: 1em 0 1em 0;
@@ -15,6 +30,11 @@
   -webkit-filter: brightness(0.9) contrast(0.9);
   filter: brightness(0.9) contrast(0.9);
   transition: filter 0.25s, -webkit-filter 0.25s;
+}
+
+/* no space for text below the images */
+.pixfigure-image {
+  vertical-align: bottom;
 }
 
 .pixfigure figcaption {

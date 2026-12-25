@@ -25,13 +25,25 @@ var pixture = (function() {
     return caption === null || caption === undefined ? "" : balanceHtml(String(caption));
   }
 
+  /* The paths are also in hidden tags before the widget, where Pandoc can embed the images and Quarto can change the paths */
+  function imagePaths(el, x) {
+    var before = el.previousElementSibling;
+    while (before && !before.matches(".pixgallery, .pixfigure, .pixture-sources")) before = before.previousElementSibling;
+    if (!before || !before.matches(".pixture-sources")) return x.path;
+
+    var sources = before.children;
+    return x.path.map(function(path, i) {
+      return sources[i] && sources[i].getAttribute("src") || path;
+    });
+  }
+
   /* One object per image. A single TRUE or FALSE applies to all images */
-  function createItems(x) {
+  function createItems(el, x) {
     function valueAt(values, i) {
       return values.length === 1 && typeof values[0] === "boolean" ? values[0] : values[i];
     }
 
-    return x.path.map(function(src, i) {
+    return imagePaths(el, x).map(function(src, i) {
       var caption = captionHtml(x.caption[i]);
       var lightboxCaption = valueAt(x.caption_lightbox, i);
       if (lightboxCaption === true) lightboxCaption = caption;
@@ -83,11 +95,24 @@ var pixture = (function() {
 
     if (window.Reveal && Reveal.configure) {
       var keyboard;
+      var isOpen = false;
+      var restore = function() {
+        if (!isOpen) return;
+        isOpen = false;
+        Reveal.configure({ keyboard: keyboard });
+      };
       lightbox.on("open", function() {
-        keyboard = Reveal.getConfig().keyboard;
+        if (!isOpen) keyboard = Reveal.getConfig().keyboard;
+        isOpen = true;
         Reveal.configure({ keyboard: false });
       });
-      lightbox.on("close", function() { Reveal.configure({ keyboard: keyboard }); });
+      lightbox.on("close", restore);
+      /* GLightbox removes the "close" event before it is sent */
+      var destroy = lightbox.destroy;
+      lightbox.destroy = function() {
+        destroy.call(lightbox);
+        restore();
+      };
     }
     return lightbox;
   }

@@ -21,8 +21,8 @@ test_that("Default", {
   expect_equal(obj$x$layout, "carousel")
   expect_equal(obj$x$gap, "0px")
   expect_equal(obj$x$h, "400px")
-  expect_null(obj$width)
-  expect_null(obj$height)
+  expect_equal(obj$width, "100%")
+  expect_equal(obj$height, "100%")
 })
 
 test_that("Same as pixgallery", {
@@ -43,7 +43,8 @@ test_that("Same as pixgallery", {
     h = "200px",
     width = "50%",
     height = "300px",
-    elementId = "carousel"
+    elementId = "carousel",
+    embed = FALSE
   )
   expect_setequal(names(args), names(formals(pixcarousel)))
   expect_equal(
@@ -67,7 +68,7 @@ test_that("Shiny output uses the pixgallery binding", {
   expect_warning(pixcarouselOutput("id"), class = "deprecatedWarning")
   html <- as.character(suppressWarnings(pixcarouselOutput("id")))
   expect_match(html, "class=\"pixgallery html-widget ", fixed = TRUE)
-  expect_match(html, "height:400px", fixed = TRUE)
+  expect_match(html, "height:auto", fixed = TRUE)
 })
 
 test_that("Shiny render", {
@@ -90,4 +91,13 @@ test_that("Shiny render", {
       expect_match(json, "\"h\":\"100px\"", fixed = TRUE)
     }
   )
+})
+
+test_that("Images can be kept out of self-contained documents", {
+  sources <- function(...) {
+    widget <- suppressWarnings(pixcarousel(paths, ...))
+    as.character(widget$prepend[[1]])
+  }
+  expect_match(sources(), "<img", fixed = TRUE)
+  expect_no_match(sources(embed = FALSE), "<img", fixed = TRUE)
 })

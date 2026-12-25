@@ -6,7 +6,7 @@
 \alias{renderPixcarousel}
 \title{Shiny bindings for pixcarousel (deprecated)}
 \usage{
-pixcarouselOutput(outputId, width = "100\%", height = "400px")
+pixcarouselOutput(outputId, width = "100\%", height = "auto")
 
 renderPixcarousel(expr, env = parent.frame(), quoted = FALSE)
 }
@@ -23,6 +23,9 @@ string and have \code{'px'} appended.}
 
 \item{quoted}{Is \code{expr} a quoted expression (with \code{quote()})? This
 is useful if you want to save an expression in a variable.}
+}
+\value{
+\code{pixcarouselOutput()} returns a Shiny output element for the user interface. \code{renderPixcarousel()} returns a render function, which is assigned to an output in the server function.
 }
 \description{
 \code{pixcarouselOutput()} and \code{renderPixcarousel()} are deprecated. Use

@@ -1,8 +1,11 @@
 (function() {
 
   function pixfigure(el, x) {
-    var items = pixture.createItems(x);
-    var imageStyle = 'height:' + x.h + ';width:' + x.w + ';object-fit:' + x.fit + ';object-position:' + x.position + ';';
+    var items = pixture.createItems(el, x);
+    /* Heights in percent are relative to the width of the widget, as in pixgallery */
+    var isPercent = /%/.test(x.h);
+    var h = isPercent ? x.h.replace(/%/g, 'cqw') : x.h;
+    var imageStyle = 'height:' + h + ';width:' + x.w + ';object-fit:' + x.fit + ';object-position:' + x.position + ';';
 
     var figures = items.map(function(item) {
       return '<figure class="pixfigure">' +
@@ -13,7 +16,7 @@
         '</figure>';
     });
 
-    el.innerHTML = '<div class="pixfigure-wrapper">' + figures.join('') + '</div>';
+    el.innerHTML = '<div class="pixfigure-wrapper' + (isPercent ? ' pixfigure-wrapper-percent' : '') + '">' + figures.join('') + '</div>';
     return pixture.addLightbox(el, items, x.lightbox);
   }
 

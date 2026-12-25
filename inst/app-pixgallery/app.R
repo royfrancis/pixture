@@ -215,6 +215,7 @@ server <- function(input, output) {
 
   output$gallery <- pixture::renderPixgallery({
     paths <- unlist(strsplit(input$paths, split = "\\n"))
+    paths <- paths[trimws(paths) != ""]
 
     cpt <- NULL
     valign <- "none"
@@ -223,6 +224,10 @@ server <- function(input, output) {
       # keep the current output until the caption inputs are ready
       req(input$caption, input$valign, input$halign, cancelOutput = TRUE)
       cpt <- unlist(strsplit(input$caption, split = "\\n"))
+      # strsplit() leaves out an empty last caption
+      if (endsWith(input$caption, "\n") && length(cpt) == length(paths) - 1) {
+        cpt <- c(cpt, "")
+      }
       if (length(cpt) != length(paths)) {
         stop("Number of captions do not match number of images.")
       }

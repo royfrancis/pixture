@@ -26,9 +26,11 @@ build:
 requirements:
   host:
     - r-base >=4.0
+    - r-htmltools
     - r-htmlwidgets
   run:
     - r-base >=4.0
+    - r-htmltools
     - r-htmlwidgets
   # r-base limits packages to the minor version of R that they are built with. This
   # package has no compiled code, so only the lower limit above is needed

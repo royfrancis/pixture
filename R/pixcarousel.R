@@ -35,9 +35,10 @@ pixcarousel <- function(
   carousel = list(),
   lightbox = list(),
   h = "400px",
-  width = NULL,
-  height = NULL,
-  elementId = NULL
+  width = "100%",
+  height = "100%",
+  elementId = NULL,
+  embed = TRUE
 ) {
   .Deprecated(
     new = "pixgallery",
@@ -71,7 +72,8 @@ pixcarousel <- function(
     elementId = elementId,
     fit = fit,
     position = position,
-    carousel = carousel
+    carousel = carousel,
+    embed = embed
   )
 }
 
@@ -90,11 +92,12 @@ pixcarousel <- function(
 #' @param quoted Is \code{expr} a quoted expression (with \code{quote()})? This
 #'   is useful if you want to save an expression in a variable.
 #'
+#' @return `pixcarouselOutput()` returns a Shiny output element for the user interface. `renderPixcarousel()` returns a render function, which is assigned to an output in the server function.
 #' @name pixcarousel-shiny
 #' @importFrom htmlwidgets shinyWidgetOutput
 #' @export
 #'
-pixcarouselOutput <- function(outputId, width = "100%", height = "400px") {
+pixcarouselOutput <- function(outputId, width = "100%", height = "auto") {
   .Deprecated(
     new = "pixgalleryOutput",
     package = "pixture",
@@ -118,5 +121,5 @@ renderPixcarousel <- function(expr, env = parent.frame(), quoted = FALSE) {
   if (!quoted) {
     expr <- substitute(expr)
   } # force quoted
-  shinyRenderWidget(expr, pixgalleryOutput, env, quoted = TRUE)
+  render_widget(expr, pixgalleryOutput, env)
 }

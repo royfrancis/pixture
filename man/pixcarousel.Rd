@@ -19,9 +19,10 @@ pixcarousel(
   carousel = list(),
   lightbox = list(),
   h = "400px",
-  width = NULL,
-  height = NULL,
-  elementId = NULL
+  width = "100\%",
+  height = "100\%",
+  elementId = NULL,
+  embed = TRUE
 )
 }
 \arguments{
@@ -33,13 +34,13 @@ pixcarousel(
 
 \item{caption_halign}{A character denoting horizontal justification of the caption. Options are 'left', 'center' or 'right'.}
 
-\item{link}{A logical or character vector. What happens when you click on the thumbnail? TRUE opens up the lightbox, FALSE to disable the lightbox. A character vector of custom URLs equal to length of path. A list equal to length of path can mix TRUE, FALSE and URLs.}
+\item{link}{A logical or character vector. What happens when you click on the thumbnail? TRUE opens up the lightbox, FALSE to disable the lightbox. A character vector of custom URLs equal to length of path. A list equal to length of path can mix TRUE, FALSE and URLs. NA in a vector or list disables the link of that image.}
 
 \item{caption_lightbox}{A logical or character vector. TRUE shows the caption of the image in the lightbox, FALSE disables captions in the lightbox. A character vector equal to length of path sets separate captions for the lightbox, which can contain HTML. A list equal to length of path can mix TRUE, FALSE and text.}
 
-\item{gap}{A character denoting spacing between thumbnails in valid CSS units.}
+\item{gap}{A character denoting spacing between thumbnails in valid CSS units. A percentage is relative to the width of the gallery. Two values, such as "10px 20px", set the space between rows and between columns. The "rhombus" and "hexagon" layouts use the first value, and the "carousel" layout the second. These three layouts also have half of the space at their outer edges.}
 
-\item{border_radius}{A character denoting corner radius of image thumbnails in valid CSS units.}
+\item{border_radius}{A character denoting corner radius of image thumbnails in valid CSS units. The "rhombus" and "hexagon" layouts use the first of several values. Captions on the images are cut off at the corners, so use \code{caption_halign = "center"} with a large radius.}
 
 \item{shuffle}{A logical indicating whether images are randomly shuffled.}
 
@@ -51,13 +52,15 @@ pixcarousel(
 
 \item{lightbox}{A list of options to customize the lightbox. See details.}
 
-\item{h}{A character denoting height of the image thumbnails in valid CSS units. A number is a size in pixels.}
+\item{h}{A character denoting height of the image thumbnails in valid CSS units. A number is a size in pixels. A percentage is relative to the width of the gallery. Defaults to "200px", and to "400px" in the "carousel" layout. Use "auto" for the natural height of the images. The "elastic", "rhombus" and "hexagon" layouts use the default size instead. No effect in the "masonry" layout.}
 
 \item{width}{A character denoting width of the widget in valid CSS units.}
 
 \item{height}{A character denoting height of the widget in valid CSS units.}
 
 \item{elementId}{A character string denoting parent container ID.}
+
+\item{embed}{A logical indicating whether images are embedded in self-contained HTML documents. FALSE keeps them as separate files or links. No effect in other documents. See details.}
 }
 \value{
 An htmlwidget of class \code{pixgallery}.

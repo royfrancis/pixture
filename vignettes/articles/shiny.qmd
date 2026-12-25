@@ -11,7 +11,7 @@ format:
 
 This document showcases the use of Pixture in shiny apps. The package `shiny` must be installed, since it is not installed with pixture.
 
-The functions `pixgalleryOutput()` and `pixfigureOutput()` have the arguments `width` and `height`. The default height is `100%` for galleries, which fills a parent of fixed height and otherwise follows the images, and `auto` for figures, which always follows the images.
+The functions `pixgalleryOutput()` and `pixfigureOutput()` have the arguments `width` and `height`. The default height is `auto`, which follows the images. Use `100%` to fill a parent of fixed height.
 
 ::: {.callout-important}
 Captions are shown as HTML. If users can enter captions in your app and others can see them, escape the captions using `htmltools::htmlEscape()`.
@@ -108,6 +108,7 @@ ui <- fluidPage(
 server <- function(input, output) {
   output$gallery <- pixture::renderPixgallery({
     paths <- unlist(strsplit(input$paths, split = "\\n"))
+    paths <- paths[trimws(paths) != ""]
     pixture::pixgallery(
       paths,
       layout = input$layout
@@ -343,6 +344,7 @@ server <- function(input, output) {
 
   output$gallery <- pixture::renderPixgallery({
     paths <- unlist(strsplit(input$paths, split = "\\n"))
+    paths <- paths[trimws(paths) != ""]
 
     cpt <- NULL
     valign <- "none"
@@ -351,6 +353,10 @@ server <- function(input, output) {
       # keep the current output until the caption inputs are ready
       req(input$caption, input$valign, input$halign, cancelOutput = TRUE)
       cpt <- unlist(strsplit(input$caption, split = "\\n"))
+      # strsplit() leaves out an empty last caption
+      if (endsWith(input$caption, "\n") && length(cpt) == length(paths) - 1) {
+        cpt <- c(cpt, "")
+      }
       if (length(cpt) != length(paths)) {
         stop("Number of captions do not match number of images.")
       }
@@ -447,15 +453,20 @@ server <- function(input, output) {
   })
 
   output$fig <- pixture::renderPixfigure({
+    req(input$sep)
     if (!is.null(input$path)) {
-      path <- unlist(strsplit(input$path, input$sep))
+      path <- unlist(strsplit(input$path, input$sep, fixed = TRUE))
     }
 
     cpt <- NULL
     if (input$caption_check) {
       # keep the current output until the caption inputs are ready
       req(input$caption, cancelOutput = TRUE)
-      cpt <- unlist(strsplit(input$caption, input$sep))
+      cpt <- unlist(strsplit(input$caption, input$sep, fixed = TRUE))
+      # strsplit() leaves out an empty last caption
+      if (endsWith(input$caption, input$sep) && length(cpt) == length(path) - 1) {
+        cpt <- c(cpt, "")
+      }
       if (length(cpt) != length(path)) {
         stop("Number of captions do not match number of images.")
       }

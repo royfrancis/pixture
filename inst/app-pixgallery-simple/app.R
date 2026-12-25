@@ -79,6 +79,7 @@ ui <- fluidPage(
 server <- function(input, output) {
   output$gallery <- pixture::renderPixgallery({
     paths <- unlist(strsplit(input$paths, split = "\\n"))
+    paths <- paths[trimws(paths) != ""]
     pixture::pixgallery(
       paths,
       layout = input$layout

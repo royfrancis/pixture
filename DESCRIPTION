@@ -17,10 +17,11 @@ Encoding: UTF-8
 Depends:
  R (>= 4.0)
 Imports:
+ htmltools,
  htmlwidgets
 Suggests:
- htmltools,
  knitr,
+ promises,
  quarto,
  rmarkdown,
  shiny,

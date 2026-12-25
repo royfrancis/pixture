@@ -21,6 +21,7 @@ pixgallery(
   position = "center",
   lightbox = list(),
   carousel = list(),
+  embed = TRUE,
   width = "100\%",
   height = "100\%",
   elementId = NULL
@@ -35,17 +36,17 @@ pixgallery(
 
 \item{caption_halign}{A character denoting horizontal justification of the caption. Options are 'left', 'center' or 'right'.}
 
-\item{link}{A logical or character vector. What happens when you click on the thumbnail? TRUE opens up the lightbox, FALSE to disable the lightbox. A character vector of custom URLs equal to length of path. A list equal to length of path can mix TRUE, FALSE and URLs.}
+\item{link}{A logical or character vector. What happens when you click on the thumbnail? TRUE opens up the lightbox, FALSE to disable the lightbox. A character vector of custom URLs equal to length of path. A list equal to length of path can mix TRUE, FALSE and URLs. NA in a vector or list disables the link of that image.}
 
 \item{caption_lightbox}{A logical or character vector. TRUE shows the caption of the image in the lightbox, FALSE disables captions in the lightbox. A character vector equal to length of path sets separate captions for the lightbox, which can contain HTML. A list equal to length of path can mix TRUE, FALSE and text.}
 
-\item{h}{A character denoting height of the image thumbnails in valid CSS units. A number is a size in pixels.}
+\item{h}{A character denoting height of the image thumbnails in valid CSS units. A number is a size in pixels. A percentage is relative to the width of the gallery. Defaults to "200px", and to "400px" in the "carousel" layout. Use "auto" for the natural height of the images. The "elastic", "rhombus" and "hexagon" layouts use the default size instead. No effect in the "masonry" layout.}
 
-\item{w}{A character denoting width of the image thumbnails in valid CSS units.}
+\item{w}{A character denoting width of the image thumbnails in valid CSS units. A percentage is relative to the width of the gallery. Defaults to "200px". Only used by the "grid", "fixed", "mosaic", "masonry" and "scroll" layouts. "auto" is the natural width of the images in the "scroll" layout, and the default size in the others.}
 
-\item{gap}{A character denoting spacing between thumbnails in valid CSS units.}
+\item{gap}{A character denoting spacing between thumbnails in valid CSS units. A percentage is relative to the width of the gallery. Two values, such as "10px 20px", set the space between rows and between columns. The "rhombus" and "hexagon" layouts use the first value, and the "carousel" layout the second. These three layouts also have half of the space at their outer edges.}
 
-\item{border_radius}{A character denoting corner radius of image thumbnails in valid CSS units.}
+\item{border_radius}{A character denoting corner radius of image thumbnails in valid CSS units. The "rhombus" and "hexagon" layouts use the first of several values. Captions on the images are cut off at the corners, so use \code{caption_halign = "center"} with a large radius.}
 
 \item{layout}{A character denoting gallery layout type. Options are "grid", "fixed", "mosaic", "masonry", "justified", "scroll", "elastic", "rhombus", "hexagon" or "carousel". See details.}
 
@@ -59,11 +60,16 @@ pixgallery(
 
 \item{carousel}{A list of options to customize the carousel. Only used by the "carousel" layout. See details.}
 
+\item{embed}{A logical indicating whether images are embedded in self-contained HTML documents. FALSE keeps them as separate files or links. No effect in other documents. See details.}
+
 \item{width}{A character denoting width of the widget in valid CSS units.}
 
 \item{height}{A character denoting height of the widget in valid CSS units.}
 
 \item{elementId}{A character string denoting parent container ID.}
+}
+\value{
+An htmlwidget of class \code{pixgallery}, which shows the gallery when it is printed or used in a document.
 }
 \description{
 Create an image gallery
@@ -71,18 +77,21 @@ Create an image gallery
 \details{
 \strong{layout options}\cr
 \strong{grid}: Grid responsive layout. Width is fluid to fit parent. When using \code{caption_valign} options 'top', 'bottom' or 'center', \code{h} is the minimum height, so that long captions fit. \cr
-\strong{fixed}: Same as grid but with strictly fixed dimensions. Defaults to square image. When using \code{caption_valign} options 'top', 'bottom' or 'center', note that long captions may overflow. Manually set height in this case. \cr
-\strong{mosaic}: Grid layout with mixed sizes. \code{h} is the height of one row. Rows get higher to fit long captions. \cr
+\strong{fixed}: Same as grid but with strictly fixed dimensions. Defaults to square image. When using \code{caption_valign} options 'top', 'bottom' or 'center', note that long captions may extend below their image. Manually set height in this case. \cr
+\strong{mosaic}: Grid layout with mixed sizes. \code{h} is the height of one row. When captions are shown on or below the images, it is the minimum height, so that long captions fit. \cr
 \strong{masonry}: Column layout where images flow vertically. Image height cannot be set. \cr
 \strong{justified}: Similar to masonry but images flow horizontally. Image width cannot be set. When using \code{caption_valign} options 'top', 'bottom' or 'center', note that long captions are clipped. Option 'below' may cause images to be stretched if captions are too long. \cr
 \strong{elastic}: Single row layout where images are magnified on hover. Image width cannot be set. Captions cannot be displayed on thumbnails. \cr
 \strong{scroll}: Single row layout with horizontal scrolling. Images go offscreen. Thumbnail height and width can be set. \cr
-\strong{rhombus}: Diamond shaped layout. When using \code{caption_valign} options 'top', 'bottom' or 'center', long captions are clipped. Option 'below' is shown as 'bottom'. \cr
-\strong{hexagon}: Hexagon shaped layout. When using \code{caption_valign} options 'top', 'bottom' or 'center', long captions are clipped. Option 'below' is shown as 'bottom'. \cr
+\strong{rhombus}: Diamond shaped layout. \code{h} sets the size of the images, up to the width of the gallery, and \code{w} is not used. When using \code{caption_valign} options 'top', 'bottom' or 'center', long captions are clipped. Option 'below' is shown as 'bottom'. \cr
+\strong{hexagon}: Hexagon shaped layout. \code{h} sets the width of the images, up to the width of the gallery, and \code{w} is not used. When using \code{caption_valign} options 'top', 'bottom' or 'center', long captions are clipped. Option 'below' is shown as 'bottom'. \cr
 \strong{carousel}: Slider layout with touch and drag support. Thumbnail height defaults to "400px". Image width cannot be set, use \code{slidesToShow} in \code{carousel} instead. Border radius is applied to the whole carousel. When using \code{caption_valign} options 'top', 'bottom' or 'center', long captions may overflow. Option 'below' does not show the caption on the image. \cr
 \cr
 \strong{captions}\cr
 Captions are shown as HTML, so they can contain tags and links, such as \code{"<b>Night</b> sky"}. Write \code{&lt;} and \code{&amp;} to show the characters < and & as text. Text from users or other sources you do not control must be escaped, for example using \code{htmltools::htmlEscape()}, since HTML can run scripts. Tags are left out of the alternative text of the image. \cr
+\cr
+\strong{self-contained documents}\cr
+Images are embedded in documents created using \code{self_contained: true} in R Markdown, \code{embed-resources: true} in Quarto or \code{htmlwidgets::saveWidget()}. This is done by Pandoc, as for other images in the document. Images from the internet are downloaded and embedded too, which needs internet access when the document is created. An image that is used several times is embedded several times. Use \code{embed = FALSE} to keep the document small. Images are not embedded in Shiny apps. \cr
 \cr
 \strong{lightbox options}\cr
 The lightbox can be customized by passing a list of options to the \code{lightbox} parameter. Here is an example; \cr
@@ -111,7 +120,7 @@ The "carousel" layout can be customized by passing a list of options to the \cod
 )
 }\if{html}{\out{</div>}}
 
-The available options for the carousel can be found at \url{https://nickpiscitelli.github.io/Glider.js/}. Options \code{dots} and \code{arrows} are set internally and cannot be changed.
+The available options for the carousel can be found at \url{https://nickpiscitelli.github.io/Glider.js/}. Options \code{dots} and \code{arrows} are set internally and cannot be changed. If \code{slidesToShow} is "auto", \code{itemWidth} is needed, which is the smallest width of an image in pixels.
 }
 \examples{
 library(pixture)

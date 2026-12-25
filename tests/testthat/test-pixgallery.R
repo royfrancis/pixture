@@ -261,10 +261,10 @@ test_that("Carousel options are checked", {
   carousel <- function(...) {
     pixgallery(paths, layout = "carousel", carousel = list(...))
   }
-  for (value in list(0, 0.5, -1, NA, "2", c(1, 2))) {
+  for (value in list(0, 0.5, -1, NA, Inf, "2", c(1, 2))) {
     expect_error(carousel(slidesToShow = value), "Option 'slidesToShow'")
   }
-  for (value in list(0, -1, NA, "2", c(1, 2))) {
+  for (value in list(0, -1, NA, Inf, "2", c(1, 2))) {
     expect_error(carousel(slidesToScroll = value), "Option 'slidesToScroll'")
   }
   expect_no_error(carousel(slidesToShow = 2.5, slidesToScroll = 0.5))
@@ -279,9 +279,71 @@ test_that("Carousel options are checked", {
     ),
     "Option 'slidesToShow'"
   )
+  expect_error(carousel(slidesToShow = "auto"), "Option 'itemWidth'")
+  expect_error(carousel(slidesToShow = "auto", itemWidth = 0), "Option 'itemWidth'")
+  expect_error(carousel(slidesToShow = "auto", itemWidth = Inf), "Option 'itemWidth'")
+  expect_error(carousel(exactWidth = TRUE), "Option 'itemWidth'")
+  for (value in list(NA, "x", 1, c(TRUE, FALSE))) {
+    expect_error(carousel(draggable = value), "Option 'draggable'")
+    expect_error(carousel(scrollLock = value), "Option 'scrollLock'")
+  }
+  for (value in list(-1, NA, Inf, "x", c(1, 2))) {
+    expect_error(carousel(duration = value), "Option 'duration'")
+  }
+  expect_no_error(carousel(rewind = TRUE, resizeLock = FALSE, duration = 0, scrollLockDelay = 100))
+  expect_error(
+    carousel(responsive = list(list(breakpoint = 700, settings = list(rewind = 1)))),
+    "Option 'rewind'"
+  )
   expect_error(
     pixgallery(paths, carousel = 3),
     "Parameter 'carousel' must be a named list"
+  )
+})
+
+test_that("Carousel breakpoints are checked", {
+  responsive <- function(x, ...) {
+    pixgallery(
+      paths,
+      layout = "carousel",
+      carousel = list(responsive = x, ...)
+    )$x$carousel$responsive
+  }
+  breakpoint <- list(breakpoint = 700, settings = list(slidesToShow = 2))
+  expect_equal(responsive(list(breakpoint)), list(breakpoint))
+  # names would change the list to an object in the browser
+  expect_equal(responsive(list(a = breakpoint)), list(breakpoint))
+  no_number <- lapply(list(c(1, 2), NA_real_, Inf), function(i) {
+    list(list(breakpoint = i, settings = list()))
+  })
+  no_name <- list(list(breakpoint = 700, settings = list(2, slidesToShow = 2)))
+  for (value in c(list(breakpoint, 700, list(700), list(breakpoint[1]), no_name), no_number)) {
+    expect_error(responsive(value), "Option 'responsive'")
+  }
+
+  # breakpoints use the other options
+  auto <- list(breakpoint = 700, settings = list(slidesToShow = "auto"))
+  expect_error(responsive(list(auto)), "Option 'itemWidth'")
+  expect_no_error(responsive(list(auto), itemWidth = 100))
+})
+
+# sizes ------------------------------------------------------------------------
+
+test_that("Several numbers are sizes in pixels", {
+  expect_equal(pixgallery("a", gap = "10 20")$x$gap, "10px 20px")
+  expect_equal(pixgallery("a", gap = "10 2em")$x$gap, "10px 2em")
+  expect_equal(pixgallery("a", border_radius = "10 20 / 5")$x$border_radius, "10px 20px / 5px")
+})
+
+test_that("Sizes with several values are checked", {
+  expect_error(pixgallery("a", gap = "1px 2px 3px"), "Parameter 'gap' must have at most 2 values")
+  expect_error(pixgallery("a", gap = "1px -2px"), "Parameter 'gap' cannot be negative")
+  expect_error(pixgallery("a", gap = "5 % 3px"), "Parameter 'gap' has a space")
+  expect_error(pixgallery("a", border_radius = "1px / -2px"), "'border_radius' cannot be negative")
+  expect_equal(pixgallery("a", gap = "calc(1px + 2px) 3px")$x$gap, "calc(1px + 2px) 3px")
+  expect_equal(
+    pixgallery("a", border_radius = "1px 2px 3px 4px / 5px")$x$border_radius,
+    "1px 2px 3px 4px / 5px"
   )
 })
 

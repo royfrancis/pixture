@@ -59,6 +59,18 @@ function createPage() {
     return { el, widget: page.widgets[name].factory(el, 0, 0) };
   };
 
+  // The hidden tags that R places before a widget
+  page.addSources = (el, sources) => {
+    const holder = page.document.createElement("div");
+    holder.className = "pixture-sources";
+    for (const src of sources) {
+      const source = page.document.createElement(src === null ? "source" : "img");
+      if (src !== null) source.setAttribute("src", src);
+      holder.append(source);
+    }
+    el.before(holder);
+  };
+
   // Change the width of the page, as when a container is resized or shown
   page.resize = async width => {
     page.width = width;

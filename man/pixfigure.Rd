@@ -16,7 +16,8 @@ pixfigure(
   lightbox = list(),
   width = "100\%",
   height = "100\%",
-  elementId = NULL
+  elementId = NULL,
+  embed = TRUE
 )
 }
 \arguments{
@@ -24,11 +25,11 @@ pixfigure(
 
 \item{caption}{A character vector of captions for the images. If used, it must be equal to the length of path. Use NA for images without a caption. If not used, the names of path are used as captions. Captions can contain HTML. See details.}
 
-\item{link}{A logical or character vector. What happens when you click on the image? TRUE opens up the lightbox, FALSE to disable the lightbox. A character vector of custom URLs equal to length of path. A list equal to length of path can mix TRUE, FALSE and URLs.}
+\item{link}{A logical or character vector. What happens when you click on the image? TRUE opens up the lightbox, FALSE to disable the lightbox. A character vector of custom URLs equal to length of path. A list equal to length of path can mix TRUE, FALSE and URLs. NA in a vector or list disables the link of that image.}
 
 \item{caption_lightbox}{A logical or character vector. TRUE shows the caption of the image in the lightbox, FALSE disables captions in the lightbox. A character vector equal to length of path sets separate captions for the lightbox, which can contain HTML. A list equal to length of path can mix TRUE, FALSE and text.}
 
-\item{h}{A character denoting height of the image in valid CSS units.}
+\item{h}{A character denoting height of the image in valid CSS units. A percentage is relative to the width of the widget.}
 
 \item{w}{A character denoting width of the image in valid CSS units.}
 
@@ -43,6 +44,11 @@ pixfigure(
 \item{height}{A character denoting height of the widget in valid CSS units.}
 
 \item{elementId}{A character string denoting parent container ID.}
+
+\item{embed}{A logical indicating whether images are embedded in self-contained HTML documents. FALSE keeps them as separate files or links. No effect in other documents. See details.}
+}
+\value{
+An htmlwidget of class \code{pixfigure}, which shows the images when it is printed or used in a document.
 }
 \description{
 Create a simple sequential layout of images
@@ -50,6 +56,9 @@ Create a simple sequential layout of images
 \details{
 \strong{captions}\cr
 Captions are shown as HTML, so they can contain tags and links, such as \code{"<b>Night</b> sky"}. Write \code{&lt;} and \code{&amp;} to show the characters < and & as text. Text from users or other sources you do not control must be escaped, for example using \code{htmltools::htmlEscape()}, since HTML can run scripts. Tags are left out of the alternative text of the image. \cr
+\cr
+\strong{self-contained documents}\cr
+Images are embedded in documents created using \code{self_contained: true} in R Markdown, \code{embed-resources: true} in Quarto or \code{htmlwidgets::saveWidget()}. This is done by Pandoc, as for other images in the document. Images from the internet are downloaded and embedded too, which needs internet access when the document is created. An image that is used several times is embedded several times. Use \code{embed = FALSE} to keep the document small. Images are not embedded in Shiny apps. \cr
 \cr
 \strong{lightbox options}\cr
 The lightbox can be customized by passing a list of options to the \code{lightbox} parameter. Here is an example; \cr

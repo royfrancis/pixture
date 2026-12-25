@@ -87,3 +87,12 @@ test_that("Fit and position", {
   expect_no_error(pixfigure(paths[1], fit = "fill"))
   expect_no_error(pixfigure(paths[1], position = "right"))
 })
+
+test_that("Parameters can be given in the order of earlier versions", {
+  obj <- pixfigure(
+    "a.jpg", "A", TRUE, TRUE, "50px", "60px", "fill", "top", list(), "50%", "30px", "id"
+  )
+  expect_equal(obj$width, "50%")
+  expect_equal(obj$height, "30px")
+  expect_equal(obj$elementId, "id")
+})

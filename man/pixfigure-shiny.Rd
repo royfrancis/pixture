@@ -24,6 +24,9 @@ string and have \code{'px'} appended.}
 \item{quoted}{Is \code{expr} a quoted expression (with \code{quote()})? This
 is useful if you want to save an expression in a variable.}
 }
+\value{
+\code{pixfigureOutput()} returns a Shiny output element for the user interface. \code{renderPixfigure()} returns a render function, which is assigned to an output in the server function.
+}
 \description{
 Output and render functions for using pixfigure within Shiny
 applications and interactive documents.

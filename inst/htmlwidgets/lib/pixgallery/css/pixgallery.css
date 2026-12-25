@@ -26,6 +26,11 @@
   cursor: default;
 }
 
+/* no space for text below the images */
+.pixgallery-child > a > img {
+  display: block;
+}
+
 /* caption */
 
 .pixgallery-caption {
@@ -107,6 +112,8 @@
 
 .pixgallery-child-over {
   display: grid;
+  overflow: hidden;
+  overflow: clip; /* does not change the size of the rows */
 }
 
 .pixgallery-child-over > a {
@@ -114,8 +121,17 @@
   grid-row: 1;
 }
 
-.pixgallery-child-over > a > img {
-  display: block;
+/* The outline would be cut off outside of the image */
+.pixgallery-child-over > a,
+.pixgallery-justified-over-child > a,
+.pixgallery-scroll-child > a,
+.pixgallery-carousel-child > a {
+  outline-offset: -2px;
+}
+
+.pixgallery-child-over > a,
+.pixgallery-justified-over-child > a {
+  border-radius: inherit;
 }
 
 .pixgallery-grid-image-over {
@@ -188,10 +204,14 @@
   grid-row: span 1;
 }
 
+/* there is only space for one column */
+.pixgallery-mosaic-single > .pixgallery-mosaic-child:nth-child(n) {
+  grid-column: span 1;
+}
+
 /* gallery masonry */
 
 .pixgallery-masonry {
-  display: column;
   column-width: 200px;
   column-gap: 5px;
 }
@@ -269,6 +289,7 @@
   object-fit: cover;
   height: 100%;
   width: auto;
+  min-width: 0; /* not wider than the gallery */
 }
 
 .pixgallery-justified-image {
@@ -320,6 +341,7 @@
 
 .pixgallery-rhombus .pixgallery-rhombus-container {
   overflow: hidden;
+  overflow: clip; /* cannot be scrolled */
   font-size: 0; /* disable white space between inline block elements */
 }
 
@@ -343,6 +365,18 @@
   height: inherit;
   width: inherit;
   display: block;
+}
+
+/* The link is cut off at the edges of the shape, so the image gets smaller to show a line around it */
+.pixgallery-rhombus-child > a:focus-visible {
+  clip-path: inherit;
+  outline: none;
+  background: #808080;
+}
+
+.pixgallery-rhombus-child > a:focus-visible > img {
+  clip-path: inherit;
+  transform: scale(0.94);
 }
 
 .pixgallery-rhombus-image {
@@ -385,6 +419,15 @@
   padding: 1em;
 }
 
+/* the shape is narrow at the top and bottom, so the caption is moved to where it is visible */
+.pixgallery-rhombus .pixgallery-rhombus-caption-top .pixgallery-rhombus-caption-inner,
+.pixgallery-rhombus .pixgallery-rhombus-caption-bottom .pixgallery-rhombus-caption-inner {
+  width: 50%;
+  min-width: min-content;
+  margin: 25% 0;
+  padding: 0;
+}
+
 /* gallery hexagon */
 /* https://css-tricks.com/hexagons-and-beyond-flexible-responsive-grid-patterns-sans-media-queries/ */
 
@@ -394,6 +437,7 @@
 
 .pixgallery-hexagon .pixgallery-hexagon-container {
   overflow: hidden;
+  overflow: clip; /* cannot be scrolled */
   font-size: 0; /* disable white space between inline block elements */
 }
 
@@ -417,6 +461,18 @@
   height: inherit;
   width: inherit;
   display: block;
+}
+
+/* The link is cut off at the edges of the shape, so the image gets smaller to show a line around it */
+.pixgallery-hexagon-child > a:focus-visible {
+  clip-path: inherit;
+  outline: none;
+  background: #808080;
+}
+
+.pixgallery-hexagon-child > a:focus-visible > img {
+  clip-path: inherit;
+  transform: scale(0.94);
 }
 
 .pixgallery-hexagon-image {
@@ -459,6 +515,15 @@
   padding: 1em;
 }
 
+/* the shape is narrow at the top and bottom, so the caption is moved to where it is visible */
+.pixgallery-hexagon .pixgallery-hexagon-caption-top .pixgallery-hexagon-caption-inner,
+.pixgallery-hexagon .pixgallery-hexagon-caption-bottom .pixgallery-hexagon-caption-inner {
+  width: 60%;
+  min-width: min-content;
+  margin: 17.5% 0;
+  padding: 0;
+}
+
 /* gallery scroll */
 
 .pixgallery-scroll {
@@ -472,12 +537,21 @@
   user-select: none;
 }
 
+.pixgallery-scroll-dragged {
+  cursor: grabbing;
+}
+
 .pixgallery-scroll::-webkit-scrollbar {
   display: none; /* Chrome, Safari, Opera */
 }
 
 .pixgallery-scroll-child {
   flex-shrink: 0;
+}
+
+/* Captions stay on their images if the images have different heights */
+.pixgallery-scroll > .pixgallery-child-over {
+  align-self: flex-start;
 }
 
 .pixgallery-scroll-image {
@@ -508,9 +582,21 @@
   width: auto;
 }
 
+/* scrolls sideways on touch screens and touchpads */
 .pixgallery-carousel .glider {
-  overflow: hidden;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
   position: relative;
+}
+
+.pixgallery-carousel .glider::-webkit-scrollbar {
+  display: none;
+}
+
+/* the script sets the width, also of narrow images */
+.pixgallery-carousel .glider-slide {
+  min-width: 0;
 }
 
 .pixgallery-carousel-child {
@@ -547,8 +633,26 @@
   margin-top: 15px;
 }
 
-.glider-prev,
-.glider-next {
+/* The buttons and dots are below the images. Glider places them on the images */
+.pixgallery-carousel .glider-prev,
+.pixgallery-carousel .glider-next {
+  position: static;
+}
+
+.pixgallery-carousel .glider-dots {
+  align-items: center;
+  margin: 0;
+}
+
+/* Glider removes the outline */
+.pixgallery-carousel :is(.glider-prev, .glider-next, .glider-dot):focus-visible {
+  outline: 2px solid #808080;
+  outline-offset: 2px;
+}
+
+/* Only the carousels of this package. ":where" does not change which style is used */
+:where(.pixgallery-carousel) .glider-prev,
+:where(.pixgallery-carousel) .glider-next {
   display: flex;
   align-items: center;
   justify-content: center;
@@ -560,27 +664,27 @@
   z-index: 10;
 }
 
-.glider-next.disabled,
-.glider-prev.disabled,
-.glider-contain:hover .glider-prev.disabled,
-.glider-contain:hover .glider-next.disabled,
-.glider-prev.disabled:hover,
-.glider-next.disabled:hover {
+:where(.pixgallery-carousel) .glider-next.disabled,
+:where(.pixgallery-carousel) .glider-prev.disabled,
+:where(.pixgallery-carousel).glider-contain:hover .glider-prev.disabled,
+:where(.pixgallery-carousel).glider-contain:hover .glider-next.disabled,
+:where(.pixgallery-carousel) .glider-prev.disabled:hover,
+:where(.pixgallery-carousel) .glider-next.disabled:hover {
   opacity: 0.2;
 }
 
-.glider-contain:hover .glider-prev,
-.glider-contain:hover .glider-next {
+:where(.pixgallery-carousel).glider-contain:hover .glider-prev,
+:where(.pixgallery-carousel).glider-contain:hover .glider-next {
   opacity: 0.7;
 }
 
-.glider-prev:hover,
-.glider-next:hover {
+:where(.pixgallery-carousel) .glider-prev:hover,
+:where(.pixgallery-carousel) .glider-next:hover {
   opacity: 0.9;
 }
 
-.glider-prev svg,
-.glider-next svg {
+:where(.pixgallery-carousel) .glider-prev svg,
+:where(.pixgallery-carousel) .glider-next svg {
   width: 100%;
   height: 100%;
   fill: #808080;
@@ -591,19 +695,19 @@
   padding: 0;
 }
 
-.glider-dot {
+:where(.pixgallery-carousel) .glider-dot {
   width: 10px;
   height: 10px;
   margin: 6px;
 }
 
-.glider-dot:hover,
-.glider-dot.active {
+:where(.pixgallery-carousel) .glider-dot:hover,
+:where(.pixgallery-carousel) .glider-dot.active {
   background: #808080;
 }
 
 @media screen and (max-width: 576px) {
-  .glider-dots {
+  :where(.pixgallery-carousel) .glider-dots {
     display: none;
   }
 }

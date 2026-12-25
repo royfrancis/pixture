@@ -55,15 +55,20 @@ server <- function(input, output) {
   })
 
   output$fig <- pixture::renderPixfigure({
+    req(input$sep)
     if (!is.null(input$path)) {
-      path <- unlist(strsplit(input$path, input$sep))
+      path <- unlist(strsplit(input$path, input$sep, fixed = TRUE))
     }
 
     cpt <- NULL
     if (input$caption_check) {
       # keep the current output until the caption inputs are ready
       req(input$caption, cancelOutput = TRUE)
-      cpt <- unlist(strsplit(input$caption, input$sep))
+      cpt <- unlist(strsplit(input$caption, input$sep, fixed = TRUE))
+      # strsplit() leaves out an empty last caption
+      if (endsWith(input$caption, input$sep) && length(cpt) == length(path) - 1) {
+        cpt <- c(cpt, "")
+      }
       if (length(cpt) != length(path)) {
         stop("Number of captions do not match number of images.")
       }

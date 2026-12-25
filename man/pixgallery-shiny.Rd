@@ -6,7 +6,7 @@
 \alias{renderPixgallery}
 \title{Shiny bindings for pixgallery}
 \usage{
-pixgalleryOutput(outputId, width = "100\%", height = "100\%")
+pixgalleryOutput(outputId, width = "100\%", height = "auto")
 
 renderPixgallery(expr, env = parent.frame(), quoted = FALSE)
 }
@@ -23,6 +23,9 @@ string and have \code{'px'} appended.}
 
 \item{quoted}{Is \code{expr} a quoted expression (with \code{quote()})? This
 is useful if you want to save an expression in a variable.}
+}
+\value{
+\code{pixgalleryOutput()} returns a Shiny output element for the user interface. \code{renderPixgallery()} returns a render function, which is assigned to an output in the server function.
 }
 \description{
 Output and render functions for using pixgallery within Shiny
