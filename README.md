@@ -1,4 +1,4 @@
-# pixture  <a href='https://github.com/royfrancis/pixture'><img src='man/figures/logo.webp' align="right" height="180px" /></a>
+# pixture  <a href='https://github.com/royfrancis/pixture'><img src='man/figures/logo.webp' align="right" height="140px" /></a>
 
 [![ci_linux](https://github.com/royfrancis/pixture/actions/workflows/linux.yml/badge.svg)](https://github.com/royfrancis/pixture/actions/workflows/linux.yml) [![ci_windows](https://github.com/royfrancis/pixture/actions/workflows/windows.yml/badge.svg)](https://github.com/royfrancis/pixture/actions/workflows/windows.yml) [![ci_pixi](https://github.com/royfrancis/pixture/actions/workflows/pixi.yml/badge.svg)](https://prefix.dev/channels/@royfrancis/pixture/packages/r-pixture) [![docs](https://github.com/royfrancis/pixture/actions/workflows/docs.yml/badge.svg)](https://github.com/royfrancis/pixture/actions/workflows/docs.yml) [![codecov](https://codecov.io/gh/royfrancis/pixture/branch/main/graph/badge.svg?token=4DOQ8HNQFK)](https://app.codecov.io/gh/royfrancis/pixture/) [![r-universe status](https://royfrancis.r-universe.dev/pixture/badges/checks)](https://royfrancis.r-universe.dev/pixture)
 
