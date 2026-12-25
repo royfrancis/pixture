@@ -63,16 +63,18 @@ Captions are not shown on the images of a gallery unless `caption_valign` is set
 | `caption` | one per image, `NA` for none. Text, `htmltools::HTML()` or `htmltools` tags |
 | `caption_valign` | `"none"`, `"top"`, `"center"`, `"bottom"` (over the image) or `"below"` |
 | `caption_halign` | `"left"`, `"center"` or `"right"` |
-| `link` | `TRUE` opens the lightbox, `FALSE` does nothing, or one URL per image. Use a list to mix them |
+| `link` | `TRUE` opens the lightbox, `FALSE` does nothing, or one URL per image, `NA` for none. Use a list to mix them |
 | `caption_lightbox` | `TRUE` uses `caption`, `FALSE` shows none, or one text per image. Use a list to mix them |
-| `h`, `w`, `gap`, `border_radius` | CSS values such as `"200px"` or `"10%"`. A number is in pixels |
+| `h`, `w`, `gap`, `border_radius` | CSS values such as `"200px"` or `"10%"`. A number is in pixels. A percentage is relative to the width of the gallery, except in `border_radius`. Two values in `gap`, such as `"10px 20px"`, set the space between rows and between columns. `h = "auto"` is the natural height of the images, except in `elastic`, `rhombus` and `hexagon`, which use the default size. `w = "auto"` only works in `scroll`, and the other layouts use the default size. Negative sizes, several values in `h` or `w`, and a space before the unit are errors |
 | `shuffle` | `TRUE` for a random order each time the page is loaded |
 | `lightbox` | named list of [GLightbox options](https://github.com/biati-digital/glightbox?tab=readme-ov-file#lightbox-options), such as `list(loop = TRUE)` |
 | `carousel` | named list of [Glider.js options](https://nickpiscitelli.github.io/Glider.js/), such as `list(slidesToShow = 3, slidesToScroll = 3)`. `dots` and `arrows` cannot be changed |
 | `fit`, `position` | CSS `object-fit` and `object-position`, such as `"contain"` and `"top"`. The default `"cover"` crops images to fill their frame. No effect in `masonry` |
+| `embed` | `FALSE` keeps images as separate files or links in self-contained documents. No effect in other documents |
 | `width`, `height` | size of the whole gallery. `h` and `w` are the size of the images |
+| `elementId` | ID of the gallery in the page, for example to style it using CSS |
 
-`pixfigure()` has `path`, `caption`, `link`, `caption_lightbox`, `h`, `w`, `fit`, `position`, `lightbox`, `width` and `height`, and always shows the caption below the image.
+`pixfigure()` has `path`, `caption`, `link`, `caption_lightbox`, `h`, `w`, `fit`, `position`, `lightbox`, `width`, `height`, `elementId` and `embed`, and always shows the caption below the image.
 
 ```r
 # mix of links: lightbox, web page and nothing
@@ -109,11 +111,14 @@ shinyApp(ui, server)
 
 ## Rules and common mistakes
 
-- **Images are not copied or embedded.** A path is written to the page as it is, so it must be valid from where the HTML file is opened. Use paths relative to the HTML file and keep the images next to it. With `embed-resources: true` or `self_contained: true`, local images are still separate files.
+- **Images are only embedded in self-contained documents**, that is with `embed-resources: true` in Quarto, `self_contained: true` in R Markdown (the default of `html_document`) or `htmlwidgets::saveWidget()`. Images from the internet are downloaded and embedded too, and an image that is used several times is embedded several times. Set `embed = FALSE` if the file gets too large or there is no internet access.
+- In other documents, a path must be valid from where the HTML file is opened. Use paths relative to the HTML file and keep the images next to it.
 - **Captions are HTML.** Text from users or other sources you do not control must be escaped using `htmltools::htmlEscape()`, since HTML can run scripts. Write `&lt;` and `&amp;` to show `<` and `&`.
-- `caption`, and vectors for `link` and `caption_lightbox`, must have the same length as `path`. Missing values in `path` are an error.
-- `slidesToShow` must be at least 1 and `slidesToScroll` larger than 0, or `"auto"`.
+- `caption`, and vectors for `link` and `caption_lightbox`, must have the same length as `path`. Missing and empty values in `path` are an error.
+- `slidesToShow` must be at least 1 and `slidesToScroll` larger than 0, or `"auto"`. `slidesToShow = "auto"` needs `itemWidth`, the smallest width of an image in pixels, such as `list(slidesToShow = "auto", itemWidth = 200)`.
+- `responsive` in `carousel` is a list of lists, such as `list(list(breakpoint = 700, settings = list(slidesToShow = 3)))`.
 - `elastic` never shows captions on the images. In `rhombus` and `hexagon`, `"below"` is shown as `"bottom"`. In `carousel`, `"below"` hides the caption.
+- Captions over the images are cut off at rounded corners. Use `caption_halign = "center"` with a large `border_radius`, such as `"50%"`.
 - Long captions over the images can be cut off or overflow in all layouts but `grid`, `mosaic` and `masonry`. Set a larger `h` or use one of these.
 - In a loop or `if` block of a Quarto or R Markdown document, widgets are not printed automatically. Collect them in `htmltools::tagList()`.
 

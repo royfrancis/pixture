@@ -255,20 +255,8 @@ a.navbar-brand:focus,
   background: var(--px-navy);
 }
 
-.dropdown-menu > li:first-child > .dropdown-divider {
-  display: none;
-}
-
-.dropdown-divider {
-  border-color: rgb(255 255 255 / 20%);
-}
-
 .dropdown-menu .dropdown-item {
   color: white;
-}
-
-.dropdown-menu .dropdown-header {
-  color: rgb(255 255 255 / 65%);
 }
 
 .dropdown-menu .dropdown-item:hover,

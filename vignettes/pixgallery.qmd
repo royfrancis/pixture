@@ -20,6 +20,12 @@ vignette: >
 This is a demo of the function `pixgallery()`. This creates an interactive gallery of images. The mandatory input required is one or more paths/URLs to image(s).
 
 ```{r}
+#| include: false
+# The same images are used many times on this page, so it would get too large
+pixgallery <- function(...) pixture::pixgallery(..., embed = FALSE)
+```
+
+```{r}
 #| code-fold: true
 #| label: image-paths
 
@@ -141,9 +147,9 @@ pixgallery(paths_a[1], caption = "night")
 
 ### Caption parameters
 
-Captions have further properties `caption_valign` and `caption_halign` which allows for captions to be displayed on the thumbnails.
+Captions have further properties `caption_valign` and `caption_halign` which allow captions to be displayed on the thumbnails.
 
-`caption_valign` options are `top`, `center`, `bottom` or `below`.
+`caption_valign` options are `none`, `top`, `center`, `bottom` or `below`. The default is `none`, where captions are only shown in the lightbox.
 
 ```{r}
 #| label: caption-valign
@@ -247,7 +253,7 @@ pixgallery(
 )
 ```
 
-A list can mix the lightbox, custom links and images without a link.
+A list can mix the lightbox, custom links and images without a link. Use FALSE or `NA` for no link.
 
 ```{r}
 #| label: mixed-link
@@ -275,7 +281,7 @@ pixgallery(
 
 ## Lightbox caption
 
-By default, the caption shown in the lightbox is the same as the caption shown below the image (`caption_lightbox=TRUE`). Setting this to FALSE will remove captions from the lightbox.
+By default, the caption shown in the lightbox is the same as the caption of the image, `caption` (`caption_lightbox=TRUE`). Setting this to FALSE will remove captions from the lightbox.
 
 ```{r}
 #| label: no-lightbox-caption
@@ -319,7 +325,7 @@ pixgallery(
 
 ## Dimension
 
-The parameters `h` and `w` is used to adjust the dimension of images in the grid. This value is a string in any valid CSS unit.
+The parameters `h` and `w` are used to adjust the dimension of images in the grid. These values are strings in any valid CSS unit. Percentages are relative to the width of the gallery. Use `h = "auto"` for the natural height of the images. The default width is used for `w = "auto"`, except in layout scroll.
 
 ```{r}
 #| label: height-adjust
@@ -356,11 +362,16 @@ Both work in all layouts except masonry, where images keep their proportions.
 
 ## Gap
 
-The parameter `gap` is used to control spacing between images in the grid. This value is a string in any valid css unit.
+The parameter `gap` is used to control spacing between images in the grid. This value is a string in any valid css unit. Percentages are relative to the width of the gallery. Use two values to set the space between rows and between columns separately. Layouts rhombus and hexagon use the first value, and carousel the second. These three layouts also have half of the space at their outer edges.
 
 ```{r}
 #| label: gap-adjust
 pixgallery(paths_a[1:8], gap = "20px")
+```
+
+```{r}
+#| label: gap-two-values
+pixgallery(paths_a[1:8], gap = "20px 5px")
 ```
 
 ```{r}
@@ -370,7 +381,7 @@ pixgallery(paths_a, gap = "0", w = "40px")
 
 ## Border radius
 
-Adjust the corner radius of image thumbnails.
+Adjust the corner radius of image thumbnails. Captions on the images are cut off at the corners, so use `caption_halign = "center"` with a large radius, such as "50%".
 
 ```{r}
 #| label: border-radius
@@ -497,7 +508,7 @@ pixgallery(
 
 ### Mosaic
 
-Similar to grid layout but with some mixed size cells. `h` is the height of one row. Rows get higher to fit long captions.
+Similar to grid layout but with some mixed size cells. `h` is the height of one row. When captions are shown on or below the images, `h` is the minimum height, so that long captions fit.
 
 ```{r}
 #| label: mosaic-layout
@@ -728,7 +739,7 @@ pixgallery(
 
 ### Elastic
 
-Single row gallery where images expand on hover. `h` sets the height of the gallery. `gap` adjusts spacing between thumbnails. `caption_valign` and `caption_halign` are disabled.
+Single row gallery where images expand on hover. `h` sets the height of the gallery, and `"auto"` uses the default height. `gap` adjusts spacing between thumbnails. `caption_valign` and `caption_halign` are disabled.
 
 ```{r}
 #| label: elastic-layout
@@ -841,7 +852,7 @@ pixgallery(
 
 ### Carousel
 
-Slider layout with touch and drag support. `h` controls the height of the images and `w` is disabled. Option `caption_valign = "below"` is disabled. `fit` and `position` control how images fill the frame. Options for the slider are passed as a list to `carousel`. Long captions may extend outside the image since the image height is fixed.
+Slider layout with touch and drag support. `h` controls the height of the images and `w` is disabled. Option `caption_valign = "below"` is disabled. `fit` and `position` control how images fill the frame. Options for the slider are passed as a list to `carousel`. With `slidesToShow = "auto"`, the number of images depends on the available width, and `itemWidth` must be set to the smallest width of an image in pixels. Long captions may extend outside the image since the image height is fixed.
 
 ```{r}
 #| label: carousel-layout
@@ -867,7 +878,7 @@ pixgallery(
 )
 ```
 
-`gap` is added to the left and right of each image, and `border_radius` is the corner radius of the whole carousel. Use `width` to set the width of the carousel.
+Half of `gap` is added to the left and right of each image, and `border_radius` is the corner radius of the whole carousel. Use `width` to set the width of the carousel.
 
 ```{r}
 #| label: carousel-layout-border-radius
@@ -935,7 +946,7 @@ pixgallery(
 
 ### Compatibility
 
-All parameters are not applicable to every layout. The table below indicates which parameters are active for each layout type.
+Not all parameters apply to every layout. The table below indicates which parameters are active for each layout type.
 
 :::{.column-body-outset}
 
@@ -962,9 +973,10 @@ dfr <- data.frame(
     "lightbox",
     "width",
     "height",
-    "elementId"
+    "elementId",
+    "embed"
   ),
-  "option" = c("", "over^1^", "below", rep("", 15)),
+  "option" = c("", "over^1^", "below", rep("", 16)),
   "grid" = c(
     "&#x1F7E9;",
     "&#x1F7E9;",
@@ -983,6 +995,7 @@ dfr <- data.frame(
     "&#x1F7E9;",
     "&#x1F7E9;",
     "&#x1F7E4;",
+    "&#x1F7E9;",
     "&#x1F7E9;"
   ),
   "fixed" = c(
@@ -1003,6 +1016,7 @@ dfr <- data.frame(
     "&#x1F7E9;",
     "&#x1F7E9;",
     "&#x1F7E4;",
+    "&#x1F7E9;",
     "&#x1F7E9;"
   ),
   "mosaic" = c(
@@ -1012,7 +1026,7 @@ dfr <- data.frame(
     "&#x1F7E9;",
     "&#x1F7E9;",
     "&#x1F7E9;",
-    "&#x1F7E9;",
+    "&#x1F535;",
     "&#x1F7E9;",
     "&#x1F7E9;",
     "&#x1F7E9;",
@@ -1023,6 +1037,7 @@ dfr <- data.frame(
     "&#x1F7E9;",
     "&#x1F7E9;",
     "&#x1F7E4;",
+    "&#x1F7E9;",
     "&#x1F7E9;"
   ),
   "masonry" = c(
@@ -1043,6 +1058,7 @@ dfr <- data.frame(
     "&#x1F7E9;",
     "&#x1F7E9;",
     "&#x1F7E4;",
+    "&#x1F7E9;",
     "&#x1F7E9;"
   ),
   "justified" = c(
@@ -1063,6 +1079,7 @@ dfr <- data.frame(
     "&#x1F7E9;",
     "&#x1F7E9;",
     "&#x1F7E4;",
+    "&#x1F7E9;",
     "&#x1F7E9;"
   ),
   "elastic" = c(
@@ -1083,6 +1100,7 @@ dfr <- data.frame(
     "&#x1F7E9;",
     "&#x1F7E9;",
     "&#x1F7E4;",
+    "&#x1F7E9;",
     "&#x1F7E9;"
   ),
   "scroll" = c(
@@ -1103,6 +1121,7 @@ dfr <- data.frame(
     "&#x1F7E9;",
     "&#x1F7E9;",
     "&#x1F7E4;",
+    "&#x1F7E9;",
     "&#x1F7E9;"
   ),
   "rhombus" = c(
@@ -1123,6 +1142,7 @@ dfr <- data.frame(
     "&#x1F7E9;",
     "&#x1F7E9;",
     "&#x1F534;",
+    "&#x1F7E9;",
     "&#x1F7E9;"
   ),
   "hexagon" = c(
@@ -1143,6 +1163,7 @@ dfr <- data.frame(
     "&#x1F7E9;",
     "&#x1F7E9;",
     "&#x1F534;",
+    "&#x1F7E9;",
     "&#x1F7E9;"
   ),
   "carousel" = c(
@@ -1163,6 +1184,7 @@ dfr <- data.frame(
     "&#x1F7E9;",
     "&#x1F7E9;",
     "&#x1F7E4;",
+    "&#x1F7E9;",
     "&#x1F7E9;"
   )
 )
@@ -1172,23 +1194,39 @@ knitr::kable(dfr)
 ^1^ top/center/bottom  
 <br>
 &#x1F7E9; *Functional*  
-&#x1F7E1;/&#x1F7E0;/&#x1F535;/&#x1F7E3;/&#x1F7E4; *Known issues*
+&#x1F7E1;/&#x1F7E0;/&#x1F535;/&#x1F7E3;/&#x1F7E4; *Known issues*  
 &#x1F534; *Inactive/Disabled*  
   
-&#x1F7E1; *Long captions may extend beyond the images and/or clipped. Set height/width manually (`h="300px"`, `h="100%"` etc)*  
+&#x1F7E1; *Long captions may extend beyond the images and/or clipped. Set a larger size, such as `h="300px"`*  
 &#x1F7E0; *Long captions force images to be stretched*  
-&#x1F535; *`h` is the minimum height when captions are displayed over the images*
-&#x1F7E3; *Captions are only shown in the lightbox*
+&#x1F535; *`h` is the minimum height when captions are displayed over the images, and in mosaic also below*  
+&#x1F7E3; *Captions are only shown in the lightbox*  
 &#x1F7E4; *`height` sets the space for the gallery on the page. The images keep their size*
 
 :::
+
+## Self-contained documents
+
+Images are embedded in the HTML file if the document is self-contained. In Quarto, this is set using `embed-resources: true`. In R Markdown, it is set using `self_contained: true`, which is the default of `html_document`.
+
+<p style="color: #8a6d3b;background-color: #fcf8e3;border-color:#faebcc;padding: 1em;border-radius: 4px;">
+<i class="fas fa-exclamation-circle"></i> &nbsp; Self-contained documents can get very large. Images are embedded in full size, take about a third more space than the files, and are embedded again each time they are used. Images from the internet are downloaded and embedded too.
+</p>
+
+To keep the document small, use smaller images, or set `embed = FALSE` to keep the images as separate files or links.
+
+```{r}
+#| label: embed
+#| eval: false
+pixgallery(paths_a, embed = FALSE)
+```
 
 ## Local images
 
 Local images (not on the internet) can be provided as relative or absolute paths. The images do not show up in the RStudio notebook preview, but they should work in a rendered HTML document.
 
-<p style="color: #8a6d3b;background-color: #fcf8e3;border-color:#faebcc;padding: 1em;border-radius: 4px;" style="inline-block">
-<i class="fas fa-exclamation-circle"></i> &nbsp; Pixture does not move, copy or embed images. The images must be in their final intended destination. It is left to the user to handle images as assets. Images are not embedded into self contained documents.
+<p style="color: #8a6d3b;background-color: #fcf8e3;border-color:#faebcc;padding: 1em;border-radius: 4px;">
+<i class="fas fa-exclamation-circle"></i> &nbsp; Images are only embedded in <a href="#self-contained-documents">self-contained documents</a>. In all other documents, they must be available at the path that is used. It is left to the user to handle images as assets.
 </p>
 
 ### Relative path

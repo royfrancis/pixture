@@ -31,4 +31,4 @@ The source of the slides is on [GitHub](https://github.com/royfrancis/pixture/bl
 - Slides have a fixed height. Set `h` and `w`, and limit the number of images, so that the gallery fits.
 - Caption text is smaller than other text on slides, and images fill their frames.
 - The arrow keys change the image while the lightbox is open, and the slide when it is closed.
-- Images are not embedded by `embed-resources: true`. Keep local images next to the presentation.
+- Images are embedded with `embed-resources: true`, also images from the internet. Set `embed = FALSE` to keep the file small, as in the slides above.

@@ -1,10 +1,6 @@
-<a href="https://github.com/royfrancis/pixture">
-  <img src="man/figures/logo.webp" alt="Pixture Logo" align="right" width="100px" style="position:relative;z-index:2;padding:5px;float:right;">
-</a>
+# pixture  <a href='https://github.com/royfrancis/pixture'><img src='man/figures/logo.webp' align="right" height="180px" /></a>
 
-# pixture
-
-[![linux](https://github.com/royfrancis/pixture/actions/workflows/linux.yml/badge.svg)](https://github.com/royfrancis/pixture/actions/workflows/linux.yml) [![windows](https://github.com/royfrancis/pixture/actions/workflows/windows.yml/badge.svg)](https://github.com/royfrancis/pixture/actions/workflows/windows.yml) [![pixi](https://github.com/royfrancis/pixture/actions/workflows/pixi.yml/badge.svg)](https://prefix.dev/channels/@royfrancis/pixture/packages/r-pixture) [![docs](https://github.com/royfrancis/pixture/actions/workflows/docs.yml/badge.svg)](https://github.com/royfrancis/pixture/actions/workflows/docs.yml) [![codecov](https://codecov.io/gh/royfrancis/pixture/branch/main/graph/badge.svg?token=4DOQ8HNQFK)](https://app.codecov.io/gh/royfrancis/pixture/) [![r-universe status](https://royfrancis.r-universe.dev/pixture/badges/checks)](https://royfrancis.r-universe.dev/pixture)
+[![ci_linux](https://github.com/royfrancis/pixture/actions/workflows/linux.yml/badge.svg)](https://github.com/royfrancis/pixture/actions/workflows/linux.yml) [![ci_windows](https://github.com/royfrancis/pixture/actions/workflows/windows.yml/badge.svg)](https://github.com/royfrancis/pixture/actions/workflows/windows.yml) [![ci_pixi](https://github.com/royfrancis/pixture/actions/workflows/pixi.yml/badge.svg)](https://prefix.dev/channels/@royfrancis/pixture/packages/r-pixture) [![docs](https://github.com/royfrancis/pixture/actions/workflows/docs.yml/badge.svg)](https://github.com/royfrancis/pixture/actions/workflows/docs.yml) [![codecov](https://codecov.io/gh/royfrancis/pixture/branch/main/graph/badge.svg?token=4DOQ8HNQFK)](https://app.codecov.io/gh/royfrancis/pixture/) [![r-universe status](https://royfrancis.r-universe.dev/pixture/badges/checks)](https://royfrancis.r-universe.dev/pixture)
 
 `pixture` is an R package to create HTML image galleries. The galleries can be standalone, included in an Rmarkdown/Quarto document or incorporated into a Shiny app. 
 
@@ -29,7 +25,7 @@ There are several ways to install **pixture**: from GitHub, from [r-universe](ht
 - Install from [r-universe](https://royfrancis.r-universe.dev/pixture):
 
   ```r
-  install.packages('pixture', repos = c(getOption("repos"), royfrancis = "https://royfrancis.r-universe.dev"), "https://cloud.r-project.org")
+  install.packages('pixture', repos = c("https://royfrancis.r-universe.dev", "https://cloud.r-project.org"))
   ```
 
 - Install from **GitHub**:

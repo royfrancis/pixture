@@ -47,6 +47,13 @@ execute:
 The images and captions used on all slides.
 
 ```{r}
+#| include: false
+# The same images are used many times on the slides, so the file would get too large
+pixgallery <- function(...) pixture::pixgallery(..., embed = FALSE)
+pixfigure <- function(...) pixture::pixfigure(..., embed = FALSE)
+```
+
+```{r}
 library(pixture)
 
 ids <- c(

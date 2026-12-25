@@ -1,0 +1,146 @@
+---
+title: "R Markdown"
+description: "All options on one page, in an R Markdown document"
+output:
+  html_document:
+    toc: true
+    self_contained: false
+---
+
+**pixture** works in R Markdown documents with HTML output. This page shows all options of `pixgallery()` and `pixfigure()` with short examples. See [Pixgallery usage](pixgallery.html) and [Pixfigure usage](pixfigure.html) for details.
+
+```{r}
+library(pixture)
+
+ids <- c("572897", "7604425", "4666748", "4932184", "4210900", "3126574", "167699", "1376201")
+paths <- sprintf(
+  "https://images.pexels.com/photos/%1$s/pexels-photo-%1$s.jpeg?auto=compress&cs=tinysrgb&h=350",
+  ids
+)
+captions <- c("Night", "Forest", "Shark", "Coconut trees", "Flowers", "Field", "Mist", "Leaves")
+```
+
+## Layouts
+
+The default `layout` is "grid". Click on an image to open it in the lightbox.
+
+```{r}
+pixgallery(paths)
+```
+
+Widgets created in a loop are not printed automatically. Collect them in `htmltools::tagList()`.
+
+```{r}
+library(htmltools)
+
+layouts <- c("fixed", "mosaic", "masonry", "justified", "elastic", "scroll", "rhombus", "hexagon")
+tagList(lapply(layouts, function(layout) {
+  tagList(tags$p(tags$b(layout)), pixgallery(paths, layout = layout, h = "120px", w = "120px"))
+}))
+```
+
+### Carousel
+
+The layout "carousel" has its own options, which are set as a list using `carousel`.
+
+```{r}
+pixgallery(
+  paths,
+  layout = "carousel",
+  h = "250px",
+  carousel = list(slidesToShow = 3, slidesToScroll = 3)
+)
+```
+
+## Captions
+
+`caption_valign` is "none", "top", "center", "bottom" or "below", and `caption_halign` is "left", "center" or "right". Captions can contain HTML.
+
+```{r}
+pixgallery(
+  paths[1:3],
+  caption = c("<b>Night</b> sky", "Forest", NA),
+  caption_valign = "bottom",
+  caption_halign = "center"
+)
+```
+
+```{r}
+pixgallery(paths[1:3], caption = captions[1:3], caption_valign = "below")
+```
+
+## Links and lightbox
+
+`link` is `TRUE` to open the lightbox, `FALSE` for no link, or a web address for each image. Use a list to mix them.
+
+```{r}
+pixgallery(paths[1:3], link = list(TRUE, "https://en.wikipedia.org/wiki/Rainforest", FALSE))
+```
+
+`caption_lightbox` sets separate captions for the lightbox, or hides them with `FALSE`. Options of the lightbox are set as a list using `lightbox`.
+
+```{r}
+pixgallery(
+  paths[1:3],
+  caption_lightbox = c("Stars at night", "A dense forest", "A shark in the ocean"),
+  lightbox = list(loop = TRUE, openEffect = "fade")
+)
+```
+
+## Size and style
+
+`h` and `w` are the height and width of the images. `gap` is the space between them, and `border_radius` rounds their corners.
+
+```{r}
+pixgallery(paths, h = "100px", w = "100px", gap = "10px", border_radius = "10px")
+```
+
+`fit` and `position` set how images fill their frame.
+
+```{r}
+pixgallery(paths[1:3], h = "120px", fit = "contain")
+```
+
+```{r}
+pixgallery(paths[1:3], h = "120px", position = "top")
+```
+
+`width` and `height` are the size of the whole gallery. `shuffle` changes the order of the images each time the page is loaded.
+
+```{r}
+pixgallery(
+  paths,
+  layout = "scroll",
+  h = "80px",
+  w = "120px",
+  width = "50%",
+  height = "100px",
+  shuffle = TRUE
+)
+```
+
+`elementId` sets the ID of the gallery, for example to style it using CSS.
+
+```{css}
+#my-gallery img { filter: grayscale(1); }
+```
+
+```{r}
+pixgallery(paths[1:3], elementId = "my-gallery")
+```
+
+## Figures
+
+`pixfigure()` shows single images with the caption below. It has the same options for links, captions, the lightbox, size and fit.
+
+```{r}
+pixfigure(paths[1], caption = "Night", w = "300px")
+```
+
+## Self-contained documents
+
+If `html_document` has `self_contained: true`, then the images are embedded in the HTML file. This page uses `self_contained: false`. To keep the images out of a self-contained document, use `embed = FALSE`.
+
+```{r, eval=FALSE}
+pixgallery(paths, embed = FALSE)
+```

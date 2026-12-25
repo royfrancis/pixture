@@ -94,21 +94,19 @@ reference:
 articles:
 
 - title: Usage
-  navbar: Usage
   contents:
   - pixfigure
   - pixgallery
   - articles/lightbox
+  - articles/rmarkdown
   - articles/revealjs
   - articles/playground
 
 - title: Shiny
-  navbar: Shiny
   contents:
   - articles/shiny
 
 - title: Showcase
-  navbar: Showcase
   contents:
   - articles/fern
   - articles/cities

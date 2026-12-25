@@ -119,15 +119,15 @@ pixgallery("https://images.pexels.com/photos/572897/pexels-photo-572897.jpeg?aut
 }
 
 /* Each control is a row with the label on the left and the input on the right.
-   Sliders are below their label and number. */
+   Sliders are below their label and number. The inputs have a fill and no border. */
 .playground-sidebar form[class] {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
   gap: 0.25rem 1rem;
   width: 100%;
-  min-height: 2.25rem;
-  margin: 0 0 0.5rem;
+  min-height: 2rem;
+  margin: 0 0 0.375rem;
   font: inherit;
   font-size: 0.9375rem;
 }
@@ -143,28 +143,30 @@ pixgallery("https://images.pexels.com/photos/572897/pexels-photo-572897.jpeg?aut
   padding: 0;
 }
 
-.playground-sidebar form[class] :is(select, input[type="number"]) {
-  height: 2.25rem;
-  color: var(--bs-body-color);
-  background-color: var(--bs-body-bg);
-  border: 1px solid var(--bs-border-color);
+.playground-sidebar form[class] :is(select, input) {
+  margin: 0;
+  color: inherit;
+  border: 0;
   border-radius: 0.375rem;
+  appearance: none;
 }
 
 .playground-sidebar form[class] select {
   width: 8.5rem;
+  height: 2rem;
   padding: 0 2rem 0 0.75rem;
+  background-color: var(--px-surface);
   background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%23808794' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
   background-repeat: no-repeat;
   background-position: right 0.75rem center;
   background-size: 0.75rem;
-  appearance: none;
 }
 
 .playground-sidebar form[class] input[type="number"] {
-  width: 4rem;
-  padding: 0 0.5rem;
+  width: 3rem;
+  padding: 0;
   text-align: right;
+  background: none;
   appearance: textfield;
 }
 
@@ -175,20 +177,75 @@ pixgallery("https://images.pexels.com/photos/572897/pexels-photo-572897.jpeg?aut
 .playground-sidebar form[class] input[type="range"] {
   grid-column: 1 / -1;
   width: 100%;
-  margin: 0;
-  accent-color: var(--bs-primary);
+  height: 1rem;
+  background: none;
+}
+
+.playground-sidebar form[class] input[type="range"]::-webkit-slider-runnable-track {
+  height: 0.375rem;
+  background-color: var(--bs-border-color);
+  border-radius: 1rem;
+}
+
+.playground-sidebar form[class] input[type="range"]::-moz-range-track {
+  height: 0.375rem;
+  background-color: var(--bs-border-color);
+  border-radius: 1rem;
+}
+
+.playground-sidebar form[class] input[type="range"]::-webkit-slider-thumb {
+  width: 1rem;
+  height: 1rem;
+  margin-top: -0.3125rem;
+  background-color: var(--bs-primary);
+  border-radius: 50%;
+  appearance: none;
+}
+
+.playground-sidebar form[class] input[type="range"]::-moz-range-thumb {
+  width: 1rem;
+  height: 1rem;
+  background-color: var(--bs-primary);
+  border: 0;
+  border-radius: 50%;
 }
 
 .playground-sidebar form[class] input[type="checkbox"] {
   width: 1.125rem;
   height: 1.125rem;
-  margin: 0;
-  accent-color: var(--bs-primary);
+  background: var(--bs-border-color) center / 100%;
+  border-radius: 0.25rem;
+}
+
+.playground-sidebar form[class] input[type="checkbox"]:checked {
+  background-color: var(--bs-primary);
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3e%3cpath fill='none' stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='3' d='m6 10 3 3 6-6'/%3e%3c/svg%3e");
 }
 
 .playground-sidebar form[class] :is(select, input):focus-visible {
   outline: 2px solid var(--bs-primary);
   outline-offset: 2px;
+}
+
+/* Images that move to their new place do not make the page wider */
+#playground-gallery {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+}
+
+/* The margins of the gallery are part of its height */
+#playground-gallery > div:not(.playground-leaving) {
+  display: flow-root;
+}
+
+/* Images without a place in the new layout fade out behind it */
+#playground-gallery > .playground-leaving {
+  position: absolute;
+  z-index: -1;
+  margin: 0 !important;
+  pointer-events: none;
+  transition: none !important;
 }
 
 /* Controls above the gallery on narrow screens */
@@ -287,29 +344,145 @@ caption_arr = caption_choice === "Short" ? captions_short :
 ```{ojs}
 //| echo: false
 
-gallery = {
-  const container = document.createElement("div");
-  container.id = "pixgallery-playground-" + Math.random().toString(36).slice(2, 9);
-  container.style.width = "100%";
-  container.style.minHeight = "200px";
-
-  // Build shuffled indices if needed
-  let paths = [...urls];
-  let captions = caption_arr ? [...caption_arr] : [];
-
+// Order of the images. It only changes with the shuffle control
+order = {
+  const indices = [...urls.keys()];
   if (do_shuffle) {
-    const indices = [...Array(urls.length).keys()];
     for (let i = indices.length - 1; i > 0; i--) {
       const j = Math.floor(Math.random() * (i + 1));
       [indices[i], indices[j]] = [indices[j], indices[i]];
     }
-    paths = indices.map(i => urls[i]);
-    if (caption_arr) captions = indices.map(i => caption_arr[i]);
+  }
+  return indices;
+}
+```
+
+```{ojs}
+//| echo: false
+
+// Position and look of each image of a gallery, by address
+function snapshot(container) {
+  const bounds = container.getBoundingClientRect();
+  return new Map(Array.from(container.querySelectorAll("a > img"), image => {
+    const child = image.closest("a").parentElement;
+    const caption = child.querySelector("a + div");
+    const box = child.getBoundingClientRect();
+    return [image.getAttribute("src"), {
+      image, child, caption, box,
+      captionLook: caption ? caption.className + caption.textContent : "",
+      objectPosition: getComputedStyle(image).objectPosition,
+      // Images outside the gallery are hidden by the scroll and carousel layouts
+      visible: box.width > 0 && box.right > bounds.left && box.left < bounds.right
+    }];
+  }));
+}
+```
+
+```{ojs}
+//| echo: false
+
+// Replace the gallery without an empty page in between. The images are kept and move to their new place
+function drawGallery(stage, opts) {
+  const old = stage.current;
+  const before = old && snapshot(old.container);
+  const height = stage.getBoundingClientRect().height;
+  const findTrack = el => el.querySelector(".pixgallery-scroll, .glider");
+  const oldTrack = old && findTrack(old.container);
+  const scrolled = oldTrack ? oldTrack.scrollLeft / oldTrack.scrollWidth : 0;
+
+  const container = document.createElement("div");
+  container.id = "pixgallery-playground-" + Math.random().toString(36).slice(2, 9);
+  stage.append(container);
+  stage.current = { container, opts, drawn: pixture.gallery(container, opts) };
+  if (!old) return;
+
+  // Keep the place in layouts that scroll sideways. Glider goes to the first image in the next frame,
+  // so the place is also set after that
+  const track = findTrack(container);
+  if (track && old.opts.layout === opts.layout) {
+    const restore = () => { track.scrollLeft = scrolled * track.scrollWidth; };
+    restore();
+    requestAnimationFrame(restore);
   }
 
+  const animated = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const timing = { duration: 300, easing: "ease-out" };
+
+  // Only layouts that scroll sideways hide images
+  const leaving = new Set();
+  if (animated && track && old.opts.layout !== opts.layout) {
+    snapshot(container).forEach((item, src) => {
+      if (before.get(src)?.visible && !item.visible) leaving.add(src);
+    });
+  }
+
+  // Loaded images are used again, since new ones are empty until they are decoded
+  container.querySelectorAll("a > img").forEach(image => {
+    const src = image.getAttribute("src");
+    const previous = before.get(src);
+    if (!previous || leaving.has(src)) return;
+    for (const name of ["class", "style", "alt"]) previous.image.setAttribute(name, image.getAttribute(name));
+    image.replaceWith(previous.image);
+  });
+
+  const origin = stage.getBoundingClientRect();
+  leaving.forEach(src => {
+    const { child, box } = before.get(src);
+    child.getAnimations().forEach(animation => animation.cancel());
+    child.classList.add("playground-leaving");
+    Object.assign(child.style, {
+      left: box.left - origin.left + "px",
+      top: box.top - origin.top + "px",
+      width: box.width + "px",
+      height: box.height + "px"
+    });
+    stage.append(child);
+    child.animate({ opacity: [1, 0] }, { ...timing, fill: "forwards" }).onfinish = () => child.remove();
+  });
+
+  // The height is animated before the old gallery is removed, so that the page does not jump
+  stage.getAnimations().forEach(animation => animation.cancel());
+  if (animated) stage.animate({ height: [height + "px", container.offsetHeight + "px"] }, timing);
+  old.drawn.destroy();
+  old.container.remove();
+  if (!animated) return;
+
+  // All positions are read before the first animation starts
+  const after = snapshot(container);
+  after.forEach((item, src) => {
+    const previous = before.get(src);
+    if (!previous || leaving.has(src) || !item.box.width || !(previous.visible || item.visible)) return;
+
+    if (previous.visible) {
+      const [from, to] = [previous.box, item.box];
+      item.child.animate({
+        transformOrigin: ["0 0", "0 0"],
+        transform: [
+          `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})`,
+          "none"
+        ]
+      }, timing);
+    } else {
+      item.child.animate({ opacity: [0, 1] }, timing);
+    }
+
+    if (item.objectPosition !== previous.objectPosition) {
+      item.image.animate({ objectPosition: [previous.objectPosition, item.objectPosition] }, timing);
+    }
+    if (item.caption && item.captionLook !== previous.captionLook) {
+      item.caption.animate({ opacity: [0, 1] }, timing);
+    }
+  });
+}
+```
+
+```{ojs}
+//| echo: false
+
+gallery = {
   const opts = {
-    path: paths,
-    caption: captions,
+    path: order.map(i => urls[i]),
+    caption: caption_arr ? order.map(i => caption_arr[i]) : [],
     caption_valign: caption_valign,
     caption_halign: caption_halign,
     link: [use_lightbox],
@@ -322,20 +495,17 @@ gallery = {
     fit: fit,
     position: position,
     shuffle: false,
-    carousel: {draggable: true, scrollLock: true, slidesToShow: 2},
+    carousel: {draggable: true, scrollLock: true},
     lightbox: {}
   };
 
-  // Small delay to ensure the element is in the DOM before rendering
-  setTimeout(() => {
-    if (typeof pixture !== "undefined") {
-      pixture.gallery(container, opts);
-    }
-  }, 50);
-
-  return container;
+  drawGallery(document.getElementById("playground-gallery"), opts);
+  return opts;
 }
 ```
+
+::: {#playground-gallery}
+:::
 
 ::::
 :::::

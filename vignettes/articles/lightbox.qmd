@@ -11,7 +11,7 @@ format:
     code-overflow: wrap
 ---
 
-This is a demo on customizing the lightbox. **pixture** uses [GLightbox](https://biati-digital.github.io/glightbox/) for lightbox functionality. You can pass options to the lightbox using the `lightbox` parameter as a list. The available options for glightbox can be found at [here](https://github.com/biati-digital/glightbox?tab=readme-ov-file#lightbox-options).
+This is a demo on customizing the lightbox. **pixture** uses [GLightbox](https://biati-digital.github.io/glightbox/) for lightbox functionality. You can pass options to the lightbox using the `lightbox` parameter as a list. The available options for glightbox can be found [here](https://github.com/biati-digital/glightbox?tab=readme-ov-file#lightbox-options).
 
 ```{r}
 #| code-fold: true

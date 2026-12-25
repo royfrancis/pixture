@@ -20,6 +20,12 @@ vignette: >
 This is a demo of the function `pixfigure()`. This is useful for individual images or a set of images but not in a gallery format. The mandatory input required is one or more paths/URLs to image(s).
 
 ```{r}
+#| include: false
+# The same images are used many times on this page, so it would get too large
+pixfigure <- function(...) pixture::pixfigure(..., embed = FALSE)
+```
+
+```{r}
 library(pixture)
 paths <- c(
   "https://images.pexels.com/photos/572897/pexels-photo-572897.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
@@ -123,7 +129,7 @@ pixfigure(
 
 ## Dimensions
 
-The argument `h` and `w` is used to adjust the dimension of the image. This value is a string in any valid css unit.
+The arguments `h` and `w` are used to adjust the dimension of the image. These values are strings in any valid css unit. Percentages are relative to the width of the widget.
 
 ```{r}
 pixfigure(paths[1], w = "400px")
@@ -141,7 +147,7 @@ The argument `fit` is used to control css property [`object-fit`](https://develo
 pixfigure(paths[1], h = "400px")
 ```
 
-The image scales within it's frame rather than shrink. Now, let's try `fit="contain"`.
+The image scales within its frame rather than shrink. Now, let's try `fit="contain"`.
 
 ```{r}
 pixfigure(paths[1], h = "400px", fit = "contain")
@@ -165,7 +171,7 @@ Here is a [youtube video](https://www.youtube.com/watch?v=6yAAV-uP0po) that disc
 
 ## Multiple images
 
-Input can also be a vector images. Images are displayed one after the other.
+Input can also be a vector of images. Images are displayed one after the other.
 
 ```{r}
 pixfigure(
@@ -185,13 +191,13 @@ pixfigure(
 
 Local images (not on the internet) can be provided as relative or absolute paths. The images do not show up in the RStudio notebook preview, but they should work in a rendered HTML document.
 
-<p style="color: #8a6d3b;background-color: #fcf8e3;border-color:#faebcc;padding: 1em;border-radius: 4px;" style="inline-block">
-<i class="fas fa-exclamation-circle"></i> &nbsp; Pixture does not move, copy or embed images. The images must be in their final intended destination. It is left to the user to handle images as assets. Images are not embedded into self contained documents.
+<p style="color: #8a6d3b;background-color: #fcf8e3;border-color:#faebcc;padding: 1em;border-radius: 4px;">
+<i class="fas fa-exclamation-circle"></i> &nbsp; Images are embedded into self-contained documents (<code>self_contained: true</code> in R Markdown, <code>embed-resources: true</code> in Quarto). Set <code>embed = FALSE</code> to keep them as separate files. In all other documents, images are not embedded and must be available at the path that is used. It is left to the user to handle images as assets.
 </p>
 
 ### Relative path
 
-This example assumes your images are available next to the Rmd/qmd/HTML file in a directory named *images* and that you copy these assets if the Rmd/qmd/HTML is relocated.
+This example assumes your images are available next to the Rmd/qmd/HTML file in a directory named *photos* and that you copy these assets if the Rmd/qmd/HTML is relocated.
 
 ```{r}
 pixfigure("photos/pexels-photo-3126574.jpg", h = "300px")
