@@ -320,10 +320,20 @@ aside h2 {
   font-size: 1.2rem;
 }
 
-/* The drawing is black on white. This makes it light on the dark page */
-[data-bs-theme="dark"] .template-home main p > img {
-  filter: invert(1);
-  mix-blend-mode: screen;
+/* The overview of the features has a light and a dark version */
+.concept-light,
+.concept-dark {
+  max-width: 100%;
+  height: auto;
+}
+
+.concept-dark,
+[data-bs-theme="dark"] .concept-light {
+  display: none;
+}
+
+[data-bs-theme="dark"] .concept-dark {
+  display: inline;
 }
 
 /* The logo is above the links. Its title is only for screen readers */

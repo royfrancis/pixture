@@ -8,7 +8,10 @@
 
 `pixture` is an R package to create HTML image galleries. The galleries can be standalone, included in an Rmarkdown/Quarto document or incorporated into a Shiny app. 
 
-![](man/figures/concept.webp)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="man/figures/concept-dark.webp">
+  <img src="man/figures/concept.webp" alt="The ten layouts of pixture, captions and the lightbox">
+</picture>
 
 - Ten layouts: grid, fixed, mosaic, masonry, justified, elastic, scroll, rhombus, hexagon and carousel
 - Captions over or below the images, with support for HTML

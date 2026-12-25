@@ -6,7 +6,10 @@
 
 ## Features
 
-![](man/figures/concept.webp)
+<p>
+  <img class="concept-light" src="man/figures/concept.webp" alt="The ten layouts of pixture, captions and the lightbox" width="2000" height="624" loading="lazy">
+  <img class="concept-dark" src="man/figures/concept-dark.webp" alt="The ten layouts of pixture, captions and the lightbox" width="2000" height="624" loading="lazy">
+</p>
 
 - Ten layouts: grid, fixed, mosaic, masonry, justified, elastic, scroll, rhombus, hexagon and carousel
 - Captions over or below the images, with support for HTML
