@@ -44,11 +44,12 @@ jobs:
           cache-version: 2
           extra-packages: any::pkgdown, any::quarto, local::.
           needs: website
+          install-quarto: false
 
       - name: Setup Quarto
         uses: quarto-dev/quarto-actions/setup@v2
         with:
-          version: 1.9.37
+          version: 1.11.10
 
       - name: Build pkgdown site
         run: |
