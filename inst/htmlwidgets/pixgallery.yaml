@@ -1,6 +1,6 @@
 dependencies:
   - name: pixcommon
-    version: 0.2.2
+    version: 0.3.0
     src: htmlwidgets/lib/pixcommon
     script: js/common.js
   - name: glightbox
@@ -14,6 +14,6 @@ dependencies:
     script: js/glider.js
     stylesheet: css/glider.css
   - name: pixgallery
-    version: 0.2.2
+    version: 0.3.0
     src: htmlwidgets/lib/pixgallery
     stylesheet: css/pixgallery.css

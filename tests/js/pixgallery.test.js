@@ -216,3 +216,28 @@ test("Images of all layouts use fit and position", () => {
     }
   }
 });
+
+test("The grid layout uses the height with captions on the images", () => {
+  const style = values => imagesOf(draw({ layout: "grid", ...values }).el)[0].getAttribute("style");
+  for (const caption_valign of ["top", "center", "bottom"]) {
+    assert.match(style({ caption_valign, h: "50px" }), /;height:0;min-height:100%;/);
+    // The height of the rows depends on the images
+    for (const h of ["50%", "auto"]) {
+      assert.match(style({ caption_valign, h }), /;height:100%;/);
+    }
+  }
+  for (const caption_valign of ["none", "below"]) {
+    assert.match(style({ caption_valign, h: "50px" }), /;height:50px;/);
+  }
+});
+
+test("The carousel is correct if the window changes size while it is hidden", async () => {
+  const { page, el } = draw({ layout: "carousel" });
+  const slideWidth = () => el.querySelector(".glider-slide").style.width;
+  assert.equal(slideWidth(), "600px");
+  await page.resize(0);
+  page.window.dispatchEvent(new page.window.Event("resize"));
+  assert.equal(slideWidth(), "0px");
+  await page.resize(600);
+  assert.equal(slideWidth(), "600px");
+});

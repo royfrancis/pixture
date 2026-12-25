@@ -1,8 +1,8 @@
 Package: pixture
 Type: Package
 Title: Responsive HTML Image Gallery
-Version: 0.2.2
-Date: 2026-12-24
+Version: 0.3.0
+Date: 2026-12-25
 Authors@R: c(
     person("Roy", "Francis", , "roy.m.francis@outlook.com", role = c("aut", "cre"),
     comment = c(ORCID = "0000-0001-8654-3580"))

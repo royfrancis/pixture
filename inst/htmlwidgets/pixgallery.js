@@ -72,11 +72,16 @@
     var position = captionPosition(x);
     var over = position !== "none" && position !== "below";
 
+    /* Rows can grow to fit long captions. The image fills its cell, but only makes the row higher
+       if the height of the rows depends on it */
+    var height = 'height:' + h + ';';
+    if (over && !fixed) height = /%|auto|content/.test(h) ? 'height:100%;' : 'height:0;min-height:100%;';
+
     var html = itemsHtml(el, x, function(item) {
       var d = {
         childClass: 'pixgallery-child pixgallery-grid-child',
         imageClass: 'pixgallery-grid-image',
-        imageStyle: imageRadius(x, item, position) + 'height:' + (over && !fixed ? '100%' : h) + ';'
+        imageStyle: imageRadius(x, item, position) + height
       };
       if (position === "none") return d;
       d.captionClass = 'pixgallery-caption pixgallery-caption-' + position;
@@ -433,9 +438,13 @@
       lightbox = pixture.addLightbox(el, x.items, x.lightbox);
     }
 
-    /* Only the width matters, as the layouts set the height themselves */
+    /* Only the width matters, as the layouts set the height themselves. The width is reset when the
+       element is hidden, since Glider also measures it then if the window changes size */
     function update() {
-      if (el.getClientRects().length === 0) return;
+      if (el.getClientRects().length === 0) {
+        width = 0;
+        return;
+      }
       if (!drawn) {
         draw();
       } else if (layout && el.offsetWidth !== width) {
