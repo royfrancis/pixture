@@ -17,7 +17,10 @@ pixgallery(
   border_radius = "0px",
   layout = "grid",
   shuffle = FALSE,
+  fit = "cover",
+  position = "center",
   lightbox = list(),
+  carousel = list(),
   width = "100\%",
   height = "100\%",
   elementId = NULL
@@ -26,17 +29,17 @@ pixgallery(
 \arguments{
 \item{path}{A character vector of full paths to images.}
 
-\item{caption}{A character vector of captions for the images. If used, it must be equal to the length of path.}
+\item{caption}{A character vector of captions for the images. If used, it must be equal to the length of path. Use NA for images without a caption. If not used, the names of path are used as captions. Captions can contain HTML. See details.}
 
 \item{caption_valign}{A character denoting position of the caption. Options are 'none', 'top', 'center', 'bottom' or 'below'.}
 
 \item{caption_halign}{A character denoting horizontal justification of the caption. Options are 'left', 'center' or 'right'.}
 
-\item{link}{A logical or character vector. What happens when you click on the thumbnail? TRUE opens up the lightbox, FALSE to disable the lightbox. A character vector of custom URLs equal to length of path.}
+\item{link}{A logical or character vector. What happens when you click on the thumbnail? TRUE opens up the lightbox, FALSE to disable the lightbox. A character vector of custom URLs equal to length of path. A list equal to length of path can mix TRUE, FALSE and URLs.}
 
-\item{caption_lightbox}{A logical or character vector. TRUE shows caption in lightbox, FALSE disables caption in lightbox. A character vector of characters equal to length of path.}
+\item{caption_lightbox}{A logical or character vector. TRUE shows the caption of the image in the lightbox, FALSE disables captions in the lightbox. A character vector equal to length of path sets separate captions for the lightbox, which can contain HTML. A list equal to length of path can mix TRUE, FALSE and text.}
 
-\item{h}{A character denoting height of the image thumbnails in valid CSS units.}
+\item{h}{A character denoting height of the image thumbnails in valid CSS units. A number is a size in pixels.}
 
 \item{w}{A character denoting width of the image thumbnails in valid CSS units.}
 
@@ -44,11 +47,17 @@ pixgallery(
 
 \item{border_radius}{A character denoting corner radius of image thumbnails in valid CSS units.}
 
-\item{layout}{A character denoting gallery layout type. Options are "grid", "fixed", "mosaic", "masonry", "justified", "scroll", "elastic", "rhombus" or "hexagon". See details.}
+\item{layout}{A character denoting gallery layout type. Options are "grid", "fixed", "mosaic", "masonry", "justified", "scroll", "elastic", "rhombus", "hexagon" or "carousel". See details.}
 
 \item{shuffle}{A logical indicating whether images are randomly shuffled.}
 
+\item{fit}{A character passed to the \href{https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit}{object-fit} CSS property, which sets how images fill their frame, such as "cover" or "contain". No effect in the "masonry" layout, where images keep their proportions.}
+
+\item{position}{A character passed to the \href{https://developer.mozilla.org/en-US/docs/Web/CSS/object-position}{object-position} CSS property, which sets the part of the image that is shown, such as "top". No effect in the "masonry" layout.}
+
 \item{lightbox}{A list of options to customize the lightbox. See details.}
+
+\item{carousel}{A list of options to customize the carousel. Only used by the "carousel" layout. See details.}
 
 \item{width}{A character denoting width of the widget in valid CSS units.}
 
@@ -61,15 +70,19 @@ Create an image gallery
 }
 \details{
 \strong{layout options}\cr
-\strong{grid}: Grid responsive layout. Width is fluid to fit parent. When using \code{caption_valign} options 'top', 'bottom' or 'center', height cannot be adjusted. \cr
+\strong{grid}: Grid responsive layout. Width is fluid to fit parent. When using \code{caption_valign} options 'top', 'bottom' or 'center', \code{h} is the minimum height, so that long captions fit. \cr
 \strong{fixed}: Same as grid but with strictly fixed dimensions. Defaults to square image. When using \code{caption_valign} options 'top', 'bottom' or 'center', note that long captions may overflow. Manually set height in this case. \cr
-\strong{mosaic}: Grid layout with mixed sizes. \cr
+\strong{mosaic}: Grid layout with mixed sizes. \code{h} is the height of one row. Rows get higher to fit long captions. \cr
 \strong{masonry}: Column layout where images flow vertically. Image height cannot be set. \cr
 \strong{justified}: Similar to masonry but images flow horizontally. Image width cannot be set. When using \code{caption_valign} options 'top', 'bottom' or 'center', note that long captions are clipped. Option 'below' may cause images to be stretched if captions are too long. \cr
 \strong{elastic}: Single row layout where images are magnified on hover. Image width cannot be set. Captions cannot be displayed on thumbnails. \cr
 \strong{scroll}: Single row layout with horizontal scrolling. Images go offscreen. Thumbnail height and width can be set. \cr
-\strong{rhombus}: Diamond shaped layout. When using \code{caption_valign} options 'top', 'bottom' or 'center', long captions are clipped. Option 'below' is disabled. \cr
-\strong{hexagon}: Hexagon shaped layout. When using \code{caption_valign} options 'top', 'bottom' or 'center', long captions are clipped. Option 'below' is disabled. \cr
+\strong{rhombus}: Diamond shaped layout. When using \code{caption_valign} options 'top', 'bottom' or 'center', long captions are clipped. Option 'below' is shown as 'bottom'. \cr
+\strong{hexagon}: Hexagon shaped layout. When using \code{caption_valign} options 'top', 'bottom' or 'center', long captions are clipped. Option 'below' is shown as 'bottom'. \cr
+\strong{carousel}: Slider layout with touch and drag support. Thumbnail height defaults to "400px". Image width cannot be set, use \code{slidesToShow} in \code{carousel} instead. Border radius is applied to the whole carousel. When using \code{caption_valign} options 'top', 'bottom' or 'center', long captions may overflow. Option 'below' does not show the caption on the image. \cr
+\cr
+\strong{captions}\cr
+Captions are shown as HTML, so they can contain tags and links, such as \code{"<b>Night</b> sky"}. Write \code{&lt;} and \code{&amp;} to show the characters < and & as text. Text from users or other sources you do not control must be escaped, for example using \code{htmltools::htmlEscape()}, since HTML can run scripts. Tags are left out of the alternative text of the image. \cr
 \cr
 \strong{lightbox options}\cr
 The lightbox can be customized by passing a list of options to the \code{lightbox} parameter. Here is an example; \cr
@@ -83,7 +96,22 @@ The lightbox can be customized by passing a list of options to the \code{lightbo
 )
 }\if{html}{\out{</div>}}
 
-The available options for glightbox can be found at \url{https://github.com/biati-digital/glightbox?tab=readme-ov-file#lightbox-options}.
+The available options for glightbox can be found at \url{https://github.com/biati-digital/glightbox?tab=readme-ov-file#lightbox-options}. \cr
+\cr
+\strong{carousel options}\cr
+The "carousel" layout can be customized by passing a list of options to the \code{carousel} parameter. Here is an example; \cr
+
+\if{html}{\out{<div class="sourceCode">}}\preformatted{pixgallery(
+ paths,
+ layout = "carousel",
+ carousel = list(
+   slidesToShow = 3,
+   slidesToScroll = 2
+ )
+)
+}\if{html}{\out{</div>}}
+
+The available options for the carousel can be found at \url{https://nickpiscitelli.github.io/Glider.js/}. Options \code{dots} and \code{arrows} are set internally and cannot be changed.
 }
 \examples{
 library(pixture)
@@ -98,6 +126,7 @@ paths <- c(
  "https://images.pexels.com/photos/1376201/pexels-photo-1376201.jpeg"
 )
 pixgallery(paths)
+pixgallery(paths, layout = "carousel")
 
 # local example
 \dontrun{

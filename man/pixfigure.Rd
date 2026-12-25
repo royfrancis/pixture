@@ -22,11 +22,11 @@ pixfigure(
 \arguments{
 \item{path}{A character vector of full paths to images.}
 
-\item{caption}{A character vector of captions for the images. If used, it must be equal to the length of path.}
+\item{caption}{A character vector of captions for the images. If used, it must be equal to the length of path. Use NA for images without a caption. If not used, the names of path are used as captions. Captions can contain HTML. See details.}
 
-\item{link}{A logical or character vector. What happens when you click on the image? TRUE opens up the lightbox, FALSE to disable the lightbox. A character vector of custom URLs equal to length of path.}
+\item{link}{A logical or character vector. What happens when you click on the image? TRUE opens up the lightbox, FALSE to disable the lightbox. A character vector of custom URLs equal to length of path. A list equal to length of path can mix TRUE, FALSE and URLs.}
 
-\item{caption_lightbox}{A logical or character vector. TRUE shows caption in lightbox, FALSE disables caption in lightbox. A character vector of characters equal to length of path.}
+\item{caption_lightbox}{A logical or character vector. TRUE shows the caption of the image in the lightbox, FALSE disables captions in the lightbox. A character vector equal to length of path sets separate captions for the lightbox, which can contain HTML. A list equal to length of path can mix TRUE, FALSE and text.}
 
 \item{h}{A character denoting height of the image in valid CSS units.}
 
@@ -38,9 +38,9 @@ pixfigure(
 
 \item{lightbox}{A list of options to customize the lightbox. See details.}
 
-\item{width}{A character denoting width of the widget as a string in valid CSS units.}
+\item{width}{A character denoting width of the widget in valid CSS units.}
 
-\item{height}{A character denoting height of the widget as a string in valid CSS units.}
+\item{height}{A character denoting height of the widget in valid CSS units.}
 
 \item{elementId}{A character string denoting parent container ID.}
 }
@@ -48,6 +48,9 @@ pixfigure(
 Create a simple sequential layout of images
 }
 \details{
+\strong{captions}\cr
+Captions are shown as HTML, so they can contain tags and links, such as \code{"<b>Night</b> sky"}. Write \code{&lt;} and \code{&amp;} to show the characters < and & as text. Text from users or other sources you do not control must be escaped, for example using \code{htmltools::htmlEscape()}, since HTML can run scripts. Tags are left out of the alternative text of the image. \cr
+\cr
 \strong{lightbox options}\cr
 The lightbox can be customized by passing a list of options to the \code{lightbox} parameter. Here is an example; \cr
 

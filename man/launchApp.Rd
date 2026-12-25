@@ -7,7 +7,7 @@
 launchApp(app = "pixgallery", ...)
 }
 \arguments{
-\item{app}{A character string denoting the app. Options are "pixfigure", "pixgallery", "pixgallery-simple", "pixcarousel".}
+\item{app}{A character string denoting the app. Options are "pixfigure", "pixgallery", "pixgallery-simple".}
 
 \item{...}{Parameters are passed to \code{runApp()}.}
 }
@@ -15,7 +15,7 @@ launchApp(app = "pixgallery", ...)
 This function does not return anything
 }
 \description{
-Launches interactive shiny demo app
+Launches interactive shiny demo app. The package shiny must be installed.
 }
 \examples{
 \dontrun{

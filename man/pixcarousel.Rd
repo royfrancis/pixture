@@ -2,7 +2,7 @@
 % Please edit documentation in R/pixcarousel.R
 \name{pixcarousel}
 \alias{pixcarousel}
-\title{Create a carousel}
+\title{Create a carousel (deprecated)}
 \usage{
 pixcarousel(
   path,
@@ -27,31 +27,31 @@ pixcarousel(
 \arguments{
 \item{path}{A character vector of full paths to images.}
 
-\item{caption}{A character vector of captions for the images. If used, it must be equal to the length of path.}
+\item{caption}{A character vector of captions for the images. If used, it must be equal to the length of path. Use NA for images without a caption. If not used, the names of path are used as captions. Captions can contain HTML. See details.}
 
-\item{caption_valign}{A character denoting position of the caption. Options are 'none', 'top', 'center' or 'bottom'.}
+\item{caption_valign}{A character denoting position of the caption. Options are 'none', 'top', 'center', 'bottom' or 'below'.}
 
 \item{caption_halign}{A character denoting horizontal justification of the caption. Options are 'left', 'center' or 'right'.}
 
-\item{link}{A logical or character vector. What happens when you click on the thumbnail? TRUE opens up the lightbox, FALSE to disable the lightbox. A character vector of custom URLs equal to length of path.}
+\item{link}{A logical or character vector. What happens when you click on the thumbnail? TRUE opens up the lightbox, FALSE to disable the lightbox. A character vector of custom URLs equal to length of path. A list equal to length of path can mix TRUE, FALSE and URLs.}
 
-\item{caption_lightbox}{A logical or character vector. TRUE shows caption in lightbox, FALSE disables caption in lightbox. A character vector of characters equal to length of path.}
+\item{caption_lightbox}{A logical or character vector. TRUE shows the caption of the image in the lightbox, FALSE disables captions in the lightbox. A character vector equal to length of path sets separate captions for the lightbox, which can contain HTML. A list equal to length of path can mix TRUE, FALSE and text.}
 
-\item{gap}{A character denoting spacing between thumbnails in valid CSS units. Applied to left and right of each image.}
+\item{gap}{A character denoting spacing between thumbnails in valid CSS units.}
 
-\item{border_radius}{A character denoting corner radius of the carousel in valid CSS units.}
+\item{border_radius}{A character denoting corner radius of image thumbnails in valid CSS units.}
 
 \item{shuffle}{A logical indicating whether images are randomly shuffled.}
 
-\item{fit}{String. Passed to \href{https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit}{object-fit} CSS property.}
+\item{fit}{A character passed to the \href{https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit}{object-fit} CSS property, which sets how images fill their frame, such as "cover" or "contain". No effect in the "masonry" layout, where images keep their proportions.}
 
-\item{position}{String. Passed to \href{https://developer.mozilla.org/en-US/docs/Web/CSS/object-position}{object-position} CSS property.}
+\item{position}{A character passed to the \href{https://developer.mozilla.org/en-US/docs/Web/CSS/object-position}{object-position} CSS property, which sets the part of the image that is shown, such as "top". No effect in the "masonry" layout.}
 
-\item{carousel}{A list of options to customize the carousel. See details.}
+\item{carousel}{A list of options to customize the carousel. Only used by the "carousel" layout. See details.}
 
 \item{lightbox}{A list of options to customize the lightbox. See details.}
 
-\item{h}{A character denoting height of the image thumbnails in valid CSS units.}
+\item{h}{A character denoting height of the image thumbnails in valid CSS units. A number is a size in pixels.}
 
 \item{width}{A character denoting width of the widget in valid CSS units.}
 
@@ -59,56 +59,25 @@ pixcarousel(
 
 \item{elementId}{A character string denoting parent container ID.}
 }
-\description{
-Creates an image carousel
+\value{
+An htmlwidget of class \code{pixgallery}.
 }
-\details{
-\strong{carousel options}\cr
-The carousel can be customized by passing a list of options to the \code{carousel} parameter. Here is an example; \cr
+\description{
+\code{pixcarousel()} is deprecated. Use \code{\link[=pixgallery]{pixgallery()}} with \code{layout = "carousel"} instead.
 
-\if{html}{\out{<div class="sourceCode">}}\preformatted{pixcarousel(
- paths,
- carousel = list(
-  slidesToShow = 3,
-  slidesToScroll = 2
- )
-)
-}\if{html}{\out{</div>}}
-
-The available options for carousel can be found at \url{https://github.com/NickPiscitelli/Glider.js} or \url{https://nickpiscitelli.github.io/Glider.js/}. \cr
-\cr
-\strong{lightbox options}:\cr
-The lightbox can be customized by passing a list of options to the \code{lightbox} parameter. Here is an example; \cr
-
-\if{html}{\out{<div class="sourceCode">}}\preformatted{pixcarousel(
- paths,
- lightbox = list(
-   touchNavigation = FALSE,
-   loop = TRUE
- )
-)
-}\if{html}{\out{</div>}}
-
-The available options for glightbox can be found at \url{https://github.com/biati-digital/glightbox?tab=readme-ov-file#lightbox-options}.
+This function is a wrapper around \code{\link[=pixgallery]{pixgallery()}} kept for backwards compatibility. It uses \code{gap = "0px"} and \code{h = "400px"} by default, while \code{\link[=pixgallery]{pixgallery()}} uses \code{gap = "5px"}.
 }
 \examples{
 library(pixture)
 paths <- c(
  "https://images.pexels.com/photos/572897/pexels-photo-572897.jpeg",
  "https://images.pexels.com/photos/7604425/pexels-photo-7604425.jpeg",
- "https://images.pexels.com/photos/4666748/pexels-photo-4666748.jpeg",
- "https://images.pexels.com/photos/4932184/pexels-photo-4932184.jpeg",
- "https://images.pexels.com/photos/4210900/pexels-photo-4210900.jpeg",
- "https://images.pexels.com/photos/3126574/pexels-photo-3126574.jpeg",
- "https://images.pexels.com/photos/167699/pexels-photo-167699.jpeg",
- "https://images.pexels.com/photos/1376201/pexels-photo-1376201.jpeg"
+ "https://images.pexels.com/photos/4666748/pexels-photo-4666748.jpeg"
 )
-pixcarousel(paths)
 
-# local example
-\dontrun{
-library(pixture)
-paths <- list.files(path=system.file("extdata/images",package="pixture"),full.names=TRUE)
-pixcarousel(paths)
+# instead of pixcarousel(paths)
+pixgallery(paths, layout = "carousel", gap = "0px")
 }
+\seealso{
+\code{\link[=pixgallery]{pixgallery()}}
 }

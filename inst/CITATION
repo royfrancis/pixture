@@ -1,11 +1,13 @@
+year <- if (is.null(meta$Date)) format(Sys.Date(), "%Y") else sub("-.*", "", meta$Date)
+
 bibentry(
   bibtype = "Manual",
   title = "pixture: Responsive HTML image gallery in R",
   author = c(
     person("Roy", "Francis")
   ),
-  year = 2025,
-  version = "0.2.0",
-  note = "R package version 0.2.0",
+  year = year,
+  version = meta$Version,
+  note = paste("R package version", meta$Version),
   url = "https://github.com/royfrancis/pixture"
 )

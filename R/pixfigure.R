@@ -3,20 +3,23 @@
 #' Create a simple sequential layout of images
 #'
 #' @param path A character vector of full paths to images.
-#' @param caption A character vector of captions for the images. If used, it must be equal to the length of path.
-#' @param link A logical or character vector. What happens when you click on the image? TRUE opens up the lightbox, FALSE to disable the lightbox. A character vector of custom URLs equal to length of path.
-#' @param caption_lightbox A logical or character vector. TRUE shows caption in lightbox, FALSE disables caption in lightbox. A character vector of characters equal to length of path.
+#' @param caption A character vector of captions for the images. If used, it must be equal to the length of path. Use NA for images without a caption. If not used, the names of path are used as captions. Captions can contain HTML. See details.
+#' @param link A logical or character vector. What happens when you click on the image? TRUE opens up the lightbox, FALSE to disable the lightbox. A character vector of custom URLs equal to length of path. A list equal to length of path can mix TRUE, FALSE and URLs.
+#' @param caption_lightbox A logical or character vector. TRUE shows the caption of the image in the lightbox, FALSE disables captions in the lightbox. A character vector equal to length of path sets separate captions for the lightbox, which can contain HTML. A list equal to length of path can mix TRUE, FALSE and text.
 #' @param h A character denoting height of the image in valid CSS units.
 #' @param w A character denoting width of the image in valid CSS units.
 #' @param fit String. Passed to \href{https://developer.mozilla.org/en-US/docs/Web/CSS/object-fit}{object-fit} CSS property.
 #' @param position String. Passed to \href{https://developer.mozilla.org/en-US/docs/Web/CSS/object-position}{object-position} CSS property.
 #' @param lightbox A list of options to customize the lightbox. See details.
-#' @param height A character denoting height of the widget as a string in valid CSS units.
-#' @param width A character denoting width of the widget as a string in valid CSS units.
+#' @param width A character denoting width of the widget in valid CSS units.
+#' @param height A character denoting height of the widget in valid CSS units.
 #' @param elementId A character string denoting parent container ID.
 #' @importFrom htmlwidgets createWidget sizingPolicy
 #' @importFrom utils modifyList
 #' @details
+#' \strong{captions}\cr
+#' Captions are shown as HTML, so they can contain tags and links, such as \code{"<b>Night</b> sky"}. Write \code{&lt;} and \code{&amp;} to show the characters < and & as text. Text from users or other sources you do not control must be escaped, for example using \code{htmltools::htmlEscape()}, since HTML can run scripts. Tags are left out of the alternative text of the image. \cr
+#' \cr
 #' \strong{lightbox options}\cr
 #' The lightbox can be customized by passing a list of options to the \code{lightbox} parameter. Here is an example; \cr
 #' ```
@@ -61,80 +64,25 @@ pixfigure <- function(
   height = "100%",
   elementId = NULL
 ) {
-  if (!is.null(caption)) {
-    if (length(caption) != length(path)) {
-      stop(paste0(
-        "Length of 'caption' (",
-        length(caption),
-        ") is not not equal to the length of 'path' (",
-        length(path),
-        "). If 'caption' is used, it must be the same length as 'path'."
-      ))
-    }
-  } else {
-    if (!is.null(names(path))) caption <- names(path)
-  }
-
-  names(path) <- NULL
-
-  # check link
-  if (is.null(link) || all(is.na(link))) {
-    stop("Parameter 'link' must be a logical or a character vector.")
-  }
-  if (is.logical(link) && (length(link) != 1)) {
-    stop("Parameter 'link' must be of length 1. TRUE or FALSE.")
-  }
-  if (is.character(link)) {
-    if (length(link) != length(path)) {
-      stop(paste0(
-        "Length of 'link' (",
-        length(link),
-        ") is not not equal to the length of 'path' (",
-        length(path),
-        "). If 'link' is a character, it must be the same length as 'path'."
-      ))
-    }
-  }
-
-  # check caption_lightbox
-  if (is.null(caption_lightbox) || all(is.na(caption_lightbox)))
-  {
-    stop("Parameter 'caption_lightbox' must be a logical or a character vector.")
-  }
-  if (is.logical(caption_lightbox) && (length(caption_lightbox) != 1)) {
-    stop("Parameter 'caption_lightbox' must be of length 1. TRUE or FALSE.")
-  }
-  if (is.character(caption_lightbox)) {
-    if (length(caption_lightbox) != length(path)) {
-      stop(paste0(
-        "Length of 'caption_lightbox' (",
-        length(caption_lightbox),
-        ") is not not equal to the length of 'path' (",
-        length(path),
-        "). If 'caption_lightbox' is a character, it must be the same length as 'path'."
-      ))
-    }
-  }
-
-  # lightbox options
-  # default list if user doesn't provide anything
-  lightbox_defaults <- list(
-    selector = ".glightbox"
-  )
-  # merge defaults with user-supplied
-  lightbox <- modifyList(lightbox_defaults, lightbox)
+  caption <- check_caption(caption, path)
+  path <- check_path(path)
 
   # forward options using x
   x <- list(
     path = as.list(path),
-    caption = as.list(caption),
-    link = as.list(link),
-    caption_lightbox = as.list(caption_lightbox),
-    h = h,
-    w = w,
-    fit = fit,
-    position = position,
-    lightbox = lightbox
+    caption = caption,
+    link = check_per_image(link, "link", path, missing = FALSE),
+    caption_lightbox = check_per_image(
+      caption_lightbox,
+      "caption_lightbox",
+      path,
+      missing = ""
+    ),
+    h = check_css(h, "h", "auto"),
+    w = check_css(w, "w", "auto"),
+    fit = check_css(fit, "fit", "cover"),
+    position = check_css(position, "position", "center"),
+    lightbox = check_options(lightbox, "lightbox")
   )
 
   # create widget

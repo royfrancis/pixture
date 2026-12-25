@@ -4,7 +4,7 @@
 \alias{pixcarousel-shiny}
 \alias{pixcarouselOutput}
 \alias{renderPixcarousel}
-\title{Shiny bindings for pixcarousel}
+\title{Shiny bindings for pixcarousel (deprecated)}
 \usage{
 pixcarouselOutput(outputId, width = "100\%", height = "400px")
 
@@ -17,7 +17,7 @@ renderPixcarousel(expr, env = parent.frame(), quoted = FALSE)
 \code{'400px'}, \code{'auto'}) or a number, which will be coerced to a
 string and have \code{'px'} appended.}
 
-\item{expr}{An expression that generates a pixcarousel}
+\item{expr}{An expression that generates a carousel}
 
 \item{env}{The environment in which to evaluate \code{expr}.}
 
@@ -25,6 +25,7 @@ string and have \code{'px'} appended.}
 is useful if you want to save an expression in a variable.}
 }
 \description{
-Output and render functions for using pixcarousel within Shiny
-applications and interactive Rmd documents.
+\code{pixcarouselOutput()} and \code{renderPixcarousel()} are deprecated. Use
+\code{\link[=pixgalleryOutput]{pixgalleryOutput()}} and \code{\link[=renderPixgallery]{renderPixgallery()}} instead. They are kept for
+backwards compatibility and use the pixgallery widget.
 }

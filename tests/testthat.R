@@ -1,4 +1,4 @@
 library(testthat)
 library(pixture)
 
-test_check("testthat")
+test_check("pixture")

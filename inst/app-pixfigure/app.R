@@ -59,34 +59,26 @@ server <- function(input, output) {
       path <- unlist(strsplit(input$path, input$sep))
     }
 
+    cpt <- NULL
     if (input$caption_check) {
-      if (!is.null(input$caption)) {
-        cpt <- unlist(strsplit(input$caption, input$sep))
-        if (length(cpt) != length(path)) {
-          stop("Number of captions do not match number of images.")
-        }
-        pixture::pixfigure(
-          path,
-          caption = cpt,
-          link = input$link,
-          caption_lightbox = input$caption_lightbox,
-          h = input$h,
-          w = input$w,
-          fit = input$fit,
-          position = input$position
-        )
+      # keep the current output until the caption inputs are ready
+      req(input$caption, cancelOutput = TRUE)
+      cpt <- unlist(strsplit(input$caption, input$sep))
+      if (length(cpt) != length(path)) {
+        stop("Number of captions do not match number of images.")
       }
-    } else {
-      pixture::pixfigure(
-        path,
-        link = input$link,
-        caption_lightbox = input$caption_lightbox,
-        h = input$h,
-        w = input$w,
-        fit = input$fit,
-        position = input$position
-      )
     }
+
+    pixture::pixfigure(
+      path,
+      caption = cpt,
+      link = input$link,
+      caption_lightbox = input$caption_lightbox,
+      h = input$h,
+      w = input$w,
+      fit = input$fit,
+      position = input$position
+    )
   })
 }
 

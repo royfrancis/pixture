@@ -1,7 +1,7 @@
 #' Interactive shiny app
 #' @description
-#' Launches interactive shiny demo app
-#' @param app A character string denoting the app. Options are "pixfigure", "pixgallery", "pixgallery-simple", "pixcarousel".
+#' Launches interactive shiny demo app. The package shiny must be installed.
+#' @param app A character string denoting the app. Options are "pixfigure", "pixgallery", "pixgallery-simple".
 #' @param ... Parameters are passed to \code{runApp()}.
 #' @return This function does not return anything
 #' @examples
@@ -9,14 +9,18 @@
 #' library(pixture)
 #' launchApp()
 #' }
-#' @import htmlwidgets
-#' @importFrom shiny runApp
 #' @export
 #'
 launchApp <- function(app = "pixgallery", ...) {
-  app_dir <- system.file(paste0("app-", app), package = "pixture")
-  if (!dir.exists(app_dir)) {
-    stop("Could not find directory. Is the app directory correct?")
+  apps <- list.files(system.file(package = "pixture"), pattern = "^app-")
+  check_choice(app, "app", sub("^app-", "", apps))
+  if (!is_installed("shiny")) {
+    stop(
+      "The package 'shiny' is needed to run the demo apps. ",
+      "Install it using install.packages(\"shiny\").",
+      call. = FALSE
+    )
   }
-  runApp(app_dir, ...)
+  app_dir <- system.file(paste0("app-", app), package = "pixture")
+  shiny::runApp(app_dir, ...)
 }

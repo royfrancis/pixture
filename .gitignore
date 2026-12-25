@@ -7,4 +7,10 @@ inst/doc
 .DS_Store
 to-do.txt
 .quarto
-.DS_Store
+docs/
+..Rcheck/
+vignettes/**/*.html
+vignettes/**/*_files/
+tests/js/node_modules/
+output/
+.claude

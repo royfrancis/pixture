@@ -62,8 +62,8 @@ ui <- fluidPage(
           "elastic",
           "scroll",
           "rhombus",
-          "hexagon"
-          
+          "hexagon",
+          "carousel"
         ),
         selected = "grid"
       ),

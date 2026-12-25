@@ -135,7 +135,8 @@ ui <- fluidPage(
           "elastic",
           "rhombus",
           "hexagon",
-          "scroll"
+          "scroll",
+          "carousel"
         ),
         selected = "grid"
       ),
@@ -149,6 +150,28 @@ ui <- fluidPage(
         max = 50,
         step = 1,
         value = 0
+      ),
+      selectInput(
+        "fit",
+        "Object fit",
+        choices = c("cover", "contain", "fill", "none", "scale-down"),
+        selected = "cover"
+      ),
+      selectInput(
+        "position",
+        "Object position",
+        choices = c(
+          "center",
+          "top",
+          "bottom",
+          "left",
+          "right",
+          "top left",
+          "top right",
+          "bottom left",
+          "bottom right"
+        ),
+        selected = "center"
       ),
       checkboxInput("shuffle", "Shuffle", value = FALSE),
       HTML("Images from <a href='https://www.pexels.com/'>Pexels.</a>")
@@ -185,7 +208,7 @@ server <- function(input, output) {
           "halign",
           "Horiz alignment",
           choices = c("left", "center", "right")
-        ),
+        )
       )
     }
   })
@@ -193,40 +216,36 @@ server <- function(input, output) {
   output$gallery <- pixture::renderPixgallery({
     paths <- unlist(strsplit(input$paths, split = "\\n"))
 
+    cpt <- NULL
+    valign <- "none"
+    halign <- "left"
     if (input$caption_check != "None") {
-      if (!is.null(input$caption)) {
-        cpt <- unlist(strsplit(input$caption, split = "\\n"))
-        if (length(cpt) != length(paths)) {
-          stop("Number of captions do not match number of images.")
-        }
-        pixture::pixgallery(
-          paths,
-          caption = cpt,
-          caption_valign = input$valign,
-          caption_halign = input$halign,
-          link = input$link,
-          caption_lightbox = input$caption_lightbox,
-          h = paste0(input$h, "px"),
-          w = paste0(input$w, "px"),
-          gap = paste0(input$gap, "px"),
-          border_radius = paste0(input$border_radius, "px"),
-          layout = input$layout,
-          shuffle = input$shuffle
-        )
+      # keep the current output until the caption inputs are ready
+      req(input$caption, input$valign, input$halign, cancelOutput = TRUE)
+      cpt <- unlist(strsplit(input$caption, split = "\\n"))
+      if (length(cpt) != length(paths)) {
+        stop("Number of captions do not match number of images.")
       }
-    } else {
-      pixture::pixgallery(
-        paths,
-        link = input$link,
-        caption_lightbox = input$caption_lightbox,
-        h = paste0(input$h, "px"),
-        w = paste0(input$w, "px"),
-        gap = paste0(input$gap, "px"),
-        border_radius = paste0(input$border_radius, "px"),
-        layout = input$layout,
-        shuffle = input$shuffle
-      )
+      valign <- input$valign
+      halign <- input$halign
     }
+
+    pixture::pixgallery(
+      paths,
+      caption = cpt,
+      caption_valign = valign,
+      caption_halign = halign,
+      link = input$link,
+      caption_lightbox = input$caption_lightbox,
+      h = paste0(input$h, "px"),
+      w = paste0(input$w, "px"),
+      gap = paste0(input$gap, "px"),
+      border_radius = paste0(input$border_radius, "px"),
+      layout = input$layout,
+      shuffle = input$shuffle,
+      fit = input$fit,
+      position = input$position
+    )
   })
 }
 

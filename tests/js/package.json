@@ -1,0 +1,11 @@
+{
+  "name": "pixture-tests",
+  "description": "Tests of the JavaScript of the R package pixture",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  },
+  "devDependencies": {
+    "jsdom": "^31.3.0"
+  }
+}

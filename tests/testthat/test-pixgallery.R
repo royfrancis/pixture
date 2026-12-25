@@ -1,46 +1,3 @@
-library(testthat)
-library(pixture)
-
-# setup ------------------------------------------------------------------------
-
-paths <- c(
-  "https://images.pexels.com/photos/572897/pexels-photo-572897.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-  "https://images.pexels.com/photos/7604425/pexels-photo-7604425.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-  "https://images.pexels.com/photos/4666748/pexels-photo-4666748.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-  "https://images.pexels.com/photos/4932184/pexels-photo-4932184.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-  "https://images.pexels.com/photos/4210900/pexels-photo-4210900.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-  "https://images.pexels.com/photos/3126574/pexels-photo-3126574.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-  "https://images.pexels.com/photos/167699/pexels-photo-167699.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-  "https://images.pexels.com/photos/1376201/pexels-photo-1376201.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-  "https://images.pexels.com/photos/7919/pexels-photo.jpg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-  "https://images.pexels.com/photos/2437291/pexels-photo-2437291.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-  "https://images.pexels.com/photos/1679772/pexels-photo-1679772.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-  "https://images.pexels.com/photos/1183099/pexels-photo-1183099.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-  "https://images.pexels.com/photos/1813513/pexels-photo-1813513.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-  "https://images.pexels.com/photos/931018/pexels-photo-931018.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-  "https://images.pexels.com/photos/267074/pexels-photo-267074.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-  "https://images.pexels.com/photos/4622893/pexels-photo-4622893.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940"
-)
-
-captions <- c(
-  "night",
-  "forest",
-  "shark",
-  "coconut trees",
-  "flowers",
-  "field",
-  "misty",
-  "leaves",
-  "sunset",
-  "mountains",
-  "swamp",
-  "rainstorm",
-  "leaves",
-  "beach",
-  "leopard",
-  "sunflower"
-)
-
 # pixgallery -------------------------------------------------------------------
 
 test_that("No input", {
@@ -221,7 +178,7 @@ test_that("Shuffle with caption_lightbox", {
   expect_equal(length(obj$x$path), length(paths))
 })
 
-test_that("Shuffle with link and caption_lightbox", {
+test_that("Shuffle with caption, link and caption_lightbox", {
   expect_no_error(pixgallery(
     paths,
     caption = captions,
@@ -239,20 +196,146 @@ test_that("Shuffle with link and caption_lightbox", {
   expect_equal(length(obj$x$path), length(paths))
 })
 
-test_that("Shuffle with caption, link and caption_lightbox", {
-  expect_no_error(pixgallery(
-    paths,
-    caption = captions,
-    link = rep("bla", length(captions)),
-    caption_lightbox = rep("bli", length(captions)),
-    shuffle = TRUE
-  ))
+# carousel layout --------------------------------------------------------------
+
+test_that("Carousel default", {
+  obj <- pixgallery(paths, layout = "carousel")
+  expect_equal(class(obj), c("pixgallery", "htmlwidget"))
+  expect_equal(obj$x$layout, "carousel")
+  expect_null(obj$x$h)
+  expect_equal(obj$x$fit, "cover")
+  expect_equal(obj$x$position, "center")
+  expect_equal(obj$x$carousel, list(draggable = TRUE, scrollLock = TRUE))
+})
+
+test_that("Carousel fit and position", {
   obj <- pixgallery(
     paths,
-    caption = captions,
-    link = rep("bla", length(captions)),
-    caption_lightbox = rep("bli", length(captions)),
-    shuffle = TRUE
+    layout = "carousel",
+    fit = "contain",
+    position = "top"
   )
-  expect_equal(length(obj$x$path), length(paths))
+  expect_equal(obj$x$fit, "contain")
+  expect_equal(obj$x$position, "top")
+})
+
+test_that("Carousel options", {
+  obj <- pixgallery(
+    paths,
+    layout = "carousel",
+    carousel = list(slidesToShow = 5, slidesToScroll = 2, scrollLock = FALSE)
+  )
+  expect_equal(
+    obj$x$carousel,
+    list(
+      draggable = TRUE,
+      scrollLock = FALSE,
+      slidesToShow = 5,
+      slidesToScroll = 2
+    )
+  )
+})
+
+test_that("Carousel captions", {
+  for (valign in c("none", "top", "center", "bottom", "below")) {
+    expect_no_error(pixgallery(
+      paths,
+      layout = "carousel",
+      caption = captions,
+      caption_valign = valign
+    ))
+  }
+})
+
+test_that("Carousel dependencies are available", {
+  yaml <- readLines(
+    system.file("htmlwidgets/pixgallery.yaml", package = "pixture")
+  )
+  names <- sub("^ *- name: *", "", grep("- name:", yaml, value = TRUE))
+  expect_true("glider" %in% names)
+  # styles of the package override those of the library
+  expect_lt(match("glider", names), match("pixgallery", names))
+})
+
+test_that("Carousel options are checked", {
+  carousel <- function(...) {
+    pixgallery(paths, layout = "carousel", carousel = list(...))
+  }
+  for (value in list(0, 0.5, -1, NA, "2", c(1, 2))) {
+    expect_error(carousel(slidesToShow = value), "Option 'slidesToShow'")
+  }
+  for (value in list(0, -1, NA, "2", c(1, 2))) {
+    expect_error(carousel(slidesToScroll = value), "Option 'slidesToScroll'")
+  }
+  expect_no_error(carousel(slidesToShow = 2.5, slidesToScroll = 0.5))
+  expect_no_error(carousel(
+    slidesToShow = "auto",
+    slidesToScroll = "auto",
+    itemWidth = 100
+  ))
+  expect_error(
+    carousel(
+      responsive = list(list(breakpoint = 700, settings = list(slidesToShow = 0)))
+    ),
+    "Option 'slidesToShow'"
+  )
+  expect_error(
+    pixgallery(paths, carousel = 3),
+    "Parameter 'carousel' must be a named list"
+  )
+})
+
+# error messages ---------------------------------------------------------------
+
+test_that("Vectors give a clear error", {
+  two <- c("grid", "top")
+  expect_error(pixgallery(paths, layout = two), "Parameter 'layout' must be one of")
+  expect_error(
+    pixgallery(paths, caption_valign = two),
+    "Parameter 'caption_valign' must be one of"
+  )
+  expect_error(
+    pixgallery(paths, caption_halign = two),
+    "Parameter 'caption_halign' must be one of"
+  )
+  expect_error(
+    pixgallery(paths, shuffle = c(TRUE, FALSE)),
+    "Parameter 'shuffle' must be TRUE or FALSE"
+  )
+})
+
+test_that("All layouts keep the options", {
+  for (layout in layouts) {
+    x <- pixgallery(
+      paths,
+      layout = layout,
+      gap = "3px",
+      border_radius = "4px",
+      shuffle = TRUE
+    )$x
+    expect_equal(x$layout, layout)
+    expect_equal(x$gap, "3px")
+    expect_equal(x$border_radius, "4px")
+    expect_true(x$shuffle)
+  }
+})
+
+test_that("Names of single values are removed", {
+  x <- pixgallery(
+    paths,
+    layout = c(a = "mosaic"),
+    caption_valign = c(a = "top"),
+    caption_halign = c(a = "right"),
+    link = c(a = TRUE),
+    caption_lightbox = c(a = FALSE),
+    shuffle = c(a = FALSE),
+    h = c(a = "50px")
+  )$x
+  expect_identical(x$layout, "mosaic")
+  expect_identical(x$caption_valign, "top")
+  expect_identical(x$caption_halign, "right")
+  expect_identical(x$link, list(TRUE))
+  expect_identical(x$caption_lightbox, list(FALSE))
+  expect_identical(x$shuffle, FALSE)
+  expect_identical(x$h, "50px")
 })

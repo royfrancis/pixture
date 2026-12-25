@@ -1,28 +1,27 @@
 /* css styles for pixfigure */
 
-/* caption */
-
 .pixfigure {
   width: 100%;
   margin: 1em 0 1em 0;
 }
 
-.pixfigure a {
-  transition: -webkit-filter 0.25s;
-  transition: filter 0.25s;
+.pixfigure > a {
   transition: filter 0.25s, -webkit-filter 0.25s;
 }
 
-.pixfigure a:hover,
-.pixfigure a:focus,
-.pixfigure a:active {
+.pixfigure > a:hover,
+.pixfigure > a:focus,
+.pixfigure > a:active {
   -webkit-filter: brightness(0.9) contrast(0.9);
   filter: brightness(0.9) contrast(0.9);
-  transition: -webkit-filter 0.25s;
-  transition: filter 0.25s;
   transition: filter 0.25s, -webkit-filter 0.25s;
 }
 
 .pixfigure figcaption {
   margin-top: 0.5em;
+}
+
+/* The caption box of the lightbox is white, also on dark pages */
+.glightbox-clean .gslide-description {
+  color: #212529;
 }
