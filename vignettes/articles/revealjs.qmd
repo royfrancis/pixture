@@ -1,0 +1,34 @@
+---
+title: "RevealJS slides"
+subtitle: "Galleries and figures in a presentation"
+description: "All layouts and options in a RevealJS presentation"
+date: last-modified
+date-format: "DD-MMM-YYYY"
+format:
+  html:
+    page-layout: full
+    toc: false
+    resources:
+      - revealjs-slides.html
+---
+
+**pixture** works in Quarto presentations with `format: revealjs`. The slides below show all layouts and most options, with the code. Click on the slides and use the arrow keys to move between them, or [open the slides on their own page](revealjs-slides.html){target="_blank"}.
+
+```{r}
+#| include: false
+# pkgdown only supports articles in HTML format, so the slides are rendered here
+quarto::quarto_render("_revealjs-slides.qmd")
+```
+
+```{=html}
+<iframe src="revealjs-slides.html" title="Slides with pixture galleries" allowfullscreen style="display:block;width:100%;aspect-ratio:3/2;border:1px solid rgb(128 128 128 / 40%);border-radius:0.5rem;"></iframe>
+```
+
+The source of the slides is on [GitHub](https://github.com/royfrancis/pixture/blob/main/vignettes/articles/_revealjs-slides.qmd).
+
+## Tips
+
+- Slides have a fixed height. Set `h` and `w`, and limit the number of images, so that the gallery fits.
+- Caption text is smaller than other text on slides, and images fill their frames.
+- The arrow keys change the image while the lightbox is open, and the slide when it is closed.
+- Images are not embedded by `embed-resources: true`. Keep local images next to the presentation.

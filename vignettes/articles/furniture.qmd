@@ -1,6 +1,7 @@
 ---
 title: Ikea Armchairs
 subtitle: Carousel gallery with captions
+description: "Carousel with captions"
 date: last-modified
 date-format: "DD-MMM-YYYY"
 format:
@@ -110,8 +111,9 @@ captions <- sapply(1:nrow(dfr), function(i) {
 ```{r}
 library(pixture)
 
-pixcarousel(
+pixgallery(
   path = dfr$paths,
+  layout = "carousel",
   caption = captions,
   caption_valign = "bottom",
   fit = "contain",

@@ -1,6 +1,7 @@
 ---
 title: Seychelles ferns
 subtitle: Gallery with information
+description: "Gallery with information in the captions"
 date: last-modified
 date-format: "DD-MMM-YYYY"
 format:

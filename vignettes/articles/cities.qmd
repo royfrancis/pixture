@@ -1,6 +1,7 @@
 ---
 title: 100 Cities
 subtitle: Card gallery style with overlay
+description: "Cards with text over the images"
 date: last-modified
 date-format: "DD-MMM-YYYY"
 format:

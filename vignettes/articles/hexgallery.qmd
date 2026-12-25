@@ -1,6 +1,7 @@
 ---
 title: Hex stickers
 subtitle: Gallery with hexagon layout
+description: "R package stickers in the hexagon layout"
 date: last-modified
 date-format: "DD-MMM-YYYY"
 format:

@@ -1,37 +1,86 @@
-# pixture <img src="logo.webp" alt="pixture-logo" style="width:120px;float:right;" align="right" />
+# pixture
 
-[![ci_badge](https://github.com/royfrancis/pixture/workflows/r-cmd-check/badge.svg)](https://github.com/royfrancis/pixture/actions?workflow=r-cmd-check) [![codecov](https://codecov.io/gh/royfrancis/pixture/branch/main/graph/badge.svg?token=4DOQ8HNQFK)](https://app.codecov.io/gh/royfrancis/pixture/) [![r-universe status](https://royfrancis.r-universe.dev/pixture/badges/checks)](https://royfrancis.r-universe.dev/pixture) [![r-universe version](https://royfrancis.r-universe.dev/pixture/badges/version)](https://royfrancis.r-universe.dev/pixture) 
+[![linux](https://github.com/royfrancis/pixture/actions/workflows/linux.yml/badge.svg)](https://github.com/royfrancis/pixture/actions/workflows/linux.yml) [![windows](https://github.com/royfrancis/pixture/actions/workflows/windows.yml/badge.svg)](https://github.com/royfrancis/pixture/actions/workflows/windows.yml) [![pixi](https://github.com/royfrancis/pixture/actions/workflows/pixi.yml/badge.svg)](https://prefix.dev/channels/@royfrancis/pixture/packages/r-pixture) [![docs](https://github.com/royfrancis/pixture/actions/workflows/docs.yml/badge.svg)](https://github.com/royfrancis/pixture/actions/workflows/docs.yml) [![codecov](https://codecov.io/gh/royfrancis/pixture/branch/main/graph/badge.svg?token=4DOQ8HNQFK)](https://app.codecov.io/gh/royfrancis/pixture/) [![r-universe status](https://royfrancis.r-universe.dev/pixture/badges/checks)](https://royfrancis.r-universe.dev/pixture)
 
-`pixture` is an R package designed to create HTML image galleries. The galleries can be standalone, included in an Rmarkdown/Quarto document or incorporated into a Shiny app.
+`pixture` is an R package to create HTML image galleries. The galleries can be standalone, included in an Rmarkdown/Quarto document or incorporated into a Shiny app.
 
 ## Features
 
 ![](man/figures/concept.webp)
 
-- Create image galleries with multiple layouts: grid, mosaic, masonry, justified, elastic, rhombus, scroll and hexagon
-- Create image carousels with touch and drag support
-- Lightbox support with captions and navigation
-- Customizable captions, borders, gaps, and more
+- Ten layouts: grid, fixed, mosaic, masonry, justified, elastic, scroll, rhombus, hexagon and carousel
+- Captions over or below the images, with support for HTML
+- Full-size images in a lightbox, with their own captions
+- Links to other pages
+- Local and online images
+- Works in Quarto and R Markdown documents and Shiny apps
 
-## Installation  
+## Installation
 
 Ensure you have R installed on your system. [R](https://www.r-project.org/) is open-source and freely available to download for Windows, Mac and Linux.
 
-Install from **R Universe**:
+There are several ways to install **pixture**: from GitHub, from [r-universe](https://royfrancis.r-universe.dev/pixture), with [pixi](https://pixi.sh), or with [conda](https://docs.conda.io). Choose your preferred method.
+
+
+- Install from [r-universe](https://royfrancis.r-universe.dev/pixture):
+
+  ```r
+  install.packages('pixture', repos = c(getOption("repos"), royfrancis = "https://royfrancis.r-universe.dev"), "https://cloud.r-project.org")
+  ```
+
+- Install from **GitHub**:
+
+  ```r
+  # install.packages("remotes")
+  remotes::install_github('royfrancis/pixture')
+  ```
+
+- Install with [pixi](https://pixi.sh) from the [prefix.dev channel](https://prefix.dev/channels/@royfrancis/pixture/packages/r-pixture):
+
+  ```sh
+  pixi workspace channel add --prepend https://prefix.dev/royfrancis/pixture
+  pixi add r-pixture
+  ```
+
+- Install with [conda](https://docs.conda.io) from the [prefix.dev channel](https://prefix.dev/channels/@royfrancis/pixture/packages/r-pixture):
+
+  ```sh
+  conda install -c https://prefix.dev/royfrancis/pixture -c conda-forge r-pixture
+  ```
+
+The package `shiny` is only needed to use pixture in Shiny apps and to run the demo apps. It is not installed with pixture.
+
+## Usage
 
 ```r
-options(repos = c(getOption("repos"), royfrancis = "https://royfrancis.r-universe.dev"))
-install.packages('pixture')
+library(pixture)
+
+paths <- c(
+  "https://images.pexels.com/photos/572897/pexels-photo-572897.jpeg",
+  "https://images.pexels.com/photos/7604425/pexels-photo-7604425.jpeg",
+  "https://images.pexels.com/photos/4666748/pexels-photo-4666748.jpeg",
+  "https://images.pexels.com/photos/4932184/pexels-photo-4932184.jpeg"
+)
+
+# gallery with captions
+pixgallery(
+  paths,
+  caption = c("Night", "Forest", "Shark", "Coconut <b>trees</b>"),
+  caption_valign = "bottom"
+)
+
+# other layouts
+pixgallery(paths, layout = "carousel")
+
+# single image
+pixfigure(paths[1], caption = "Night")
 ```
 
-Install from **GitHub**:
+For more usage and demonstrations, refer to the articles linked in the menu.
 
-```r
-install.packages(c("htmlwidgets","shiny","remotes"))
-remotes::install_github('royfrancis/pixture')
-```
+## Related
 
-For usage and demonstrations, refer to the articles linked in the menu.
+[quarto-pixture](https://github.com/royfrancis/quarto-pixture) is a Quarto extension with the same layouts, for documents without R.
 
 ## Acknowledgements
 
@@ -40,10 +89,6 @@ For usage and demonstrations, refer to the articles linked in the menu.
 - Rhombus and Hexagon gallery layout by [Temani Afif](https://css-tricks.com/hexagons-and-beyond-flexible-responsive-grid-patterns-sans-media-queries/)
 - Images from [Pexels](https://www.pexels.com/)
 
-## Disclaimer
-
-This R package is offered free and without warranty of any kind, either expressed or implied. I will not be held liable to you for any damage arising out of the use, modification or inability to use this program. This R package can be used, redistributed and/or modified freely for non-commercial purposes subject to the original source being properly cited. Licensed under GPL-3.
-
 ## Contact
 
-If you have any comments, suggestions, corrections or enchancements, kindly submit an issue on the [Github issues page](https://github.com/royfrancis/pixture/issues).
+If you have any comments, suggestions, corrections or enhancements, kindly submit an issue on the [Github issues page](https://github.com/royfrancis/pixture/issues).

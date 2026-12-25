@@ -1,11 +1,17 @@
 title: pixture
-url: https://github.com/royfrancis/pixture
+url: https://royfrancis.github.io/pixture
+
 template:
   bootstrap: 5
   bootswatch: zephyr
+  light-switch: true
+  bslib:
+    primary: "#a11f25"
+    base_font: {google: {family: "Nunito", wght: "400..800", ital: [0, 1]}}
+    code_font: {google: {family: "Fira Mono", wght: [400, 500, 700]}}
   opengraph:
     image:
-      src: man/figures/seo.png
+      src: man/figures/seo.webp
       alt: "Pixture card"
 
 authors:
@@ -17,14 +23,20 @@ navbar:
     left:
     - home
     - articles
+    - playground
     - reference
     - news
     right:
+    - search
     - github
+    - lightswitch
   components:
     home:
       icon: fa-home fa-lg
       href: index.html
+    playground:
+      text: Playground
+      href: articles/playground.html
     reference:
       text: Reference
       href: reference/index.html
@@ -35,9 +47,17 @@ navbar:
       icon: fa-github fa-lg fas
       href: https://github.com/royfrancis/pixture
 
+redirects:
+  - ["articles/pixcarousel.html", "articles/pixgallery.html#carousel"]
+
 home:
   sidebar:
-    structure: [links, license, citation, authors, dev]
+    structure: [logo, links, license, citation, authors, dev]
+    components:
+      logo:
+        # The class of the component in extra.css comes from the title
+        title: Hex logo
+        text: '<img class="pixture-logo" src="reference/figures/logo.webp" alt="pixture logo" width="1299" height="1500">'
 
 reference:
 
@@ -47,7 +67,6 @@ reference:
   contents:
   - pixfigure
   - pixgallery
-  - pixcarousel
 
 - title: Usage in Shiny Apps
   desc: >
@@ -57,14 +76,20 @@ reference:
   - renderPixfigure
   - pixgalleryOutput
   - renderPixgallery
-  - pixcarouselOutput
-  - renderPixcarousel
 
 - title: Demo shiny apps
   desc: >
     Function to launch demo apps
   contents:
   - launchApp
+
+- title: Deprecated
+  desc: >
+    Functions kept for backwards compatibility
+  contents:
+  - pixcarousel
+  - pixcarouselOutput
+  - renderPixcarousel
 
 articles:
 
@@ -73,20 +98,21 @@ articles:
   contents:
   - pixfigure
   - pixgallery
-  - pixcarousel
-  - lightbox
+  - articles/lightbox
+  - articles/revealjs
+  - articles/playground
 
 - title: Shiny
   navbar: Shiny
   contents:
-  - shiny
+  - articles/shiny
 
 - title: Showcase
   navbar: Showcase
   contents:
-  - fern
-  - cities
-  - cities-1
-  - quotes
-  - furniture
-  - hexgallery
+  - articles/fern
+  - articles/cities
+  - articles/cities-1
+  - articles/quotes
+  - articles/furniture
+  - articles/hexgallery

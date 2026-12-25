@@ -1,6 +1,7 @@
 ---
 title: "Lightbox usage"
 subtitle: "Customize the lightbox"
+description: "Options for the full-size view that opens on click"
 date: last-modified
 date-format: "DD-MMM-YYYY"
 format:
@@ -8,8 +9,6 @@ format:
     toc: true
     number-sections: true
     code-overflow: wrap
-    resources:
-      - images
 ---
 
 This is a demo on customizing the lightbox. **pixture** uses [GLightbox](https://biati-digital.github.io/glightbox/) for lightbox functionality. You can pass options to the lightbox using the `lightbox` parameter as a list. The available options for glightbox can be found at [here](https://github.com/biati-digital/glightbox?tab=readme-ov-file#lightbox-options).
@@ -61,7 +60,7 @@ Clicking on the image opens up the full image in a lightbox. The whole gallery c
 ```{r}
 pixfigure(paths[1:2], caption = captions[1:2])
 pixgallery(paths[1:6], caption = captions[1:6])
-pixcarousel(paths[1:6], caption = captions[1:6])
+pixgallery(paths[1:6], layout = "carousel", caption = captions[1:6])
 ```
 
 **glightbox** options can be passed as a list to the `lightbox` parameter. Below are some examples of customizing the lightbox.
@@ -79,8 +78,9 @@ pixgallery(
   caption = captions[1:6],
   lightbox = list(loop = TRUE, zoomable = FALSE)
 )
-pixcarousel(
+pixgallery(
   paths[1:6],
+  layout = "carousel",
   caption = captions[1:6],
   lightbox = list(loop = TRUE, zoomable = FALSE)
 )

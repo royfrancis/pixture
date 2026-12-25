@@ -1,6 +1,7 @@
 ---
 title: Quotes
 subtitle: Masonry grid gallery with text
+description: "Masonry gallery with text over the images"
 date: last-modified
 date-format: "DD-MMM-YYYY"
 format:

@@ -1,6 +1,7 @@
 ---
 title: 100 Cities Variant
 subtitle: Card gallery style with info below
+description: "Cards with text below the images"
 date: last-modified
 date-format: "DD-MMM-YYYY"
 format:
@@ -432,7 +433,7 @@ Generate captions.
 captions <- paste0(
   "<div style='line-height:0.1;'>",
   paste0("<div style='text-transform:uppercase;letter-spacing:3px;margin-bottom:0.2em;line-height:1.2;font-size:0.7rem;color:#abb2b9;'><b>", dfr$country, "</b></div>"),
-  paste0("<div style='font-size:1.5rem;margin-bottom:0.2em;line-height:1;color:#34495e;'><b>", dfr$city, "</b></div>"),
+  paste0("<div style='font-size:1.5rem;margin-bottom:0.2em;line-height:1;color:light-dark(#34495e, #d6dbdf);'><b>", dfr$city, "</b></div>"),
   paste0("<div style='line-height:1.2;font-size:0.8rem;color:#808b96;'>", dfr$tagline, "</div>"),
   "</div>"
 )

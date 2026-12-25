@@ -1,0 +1,406 @@
+---
+title: "pixture"
+subtitle: "Image galleries in RevealJS slides"
+author: "Roy Francis"
+title-slide-attributes:
+  data-background-color: "#05122a"
+  data-background-gradient: "linear-gradient(90deg, hsl(221deg 79% 9%) 0%, hsl(214deg 77% 13%) 5%, hsl(210deg 74% 16%) 11%, hsl(206deg 74% 19%) 20%, hsl(264deg 34% 31%) 31%, hsl(327deg 62% 32%) 43%, hsl(357deg 68% 38%) 56%, hsl(5deg 63% 46%) 67%, hsl(12deg 74% 53%) 78%, hsl(17deg 99% 60%) 86%, hsl(30deg 100% 58%) 93%, hsl(41deg 100% 58%) 98%, hsl(52deg 95% 61%) 100%)"
+format:
+  revealjs:
+    output-file: revealjs-slides.html
+    embed-resources: true
+    navigation-mode: linear
+    slide-number: true
+    history: false
+    code-line-numbers: false
+    include-in-header:
+      text: |
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,400;0,700;0,800;1,400&display=swap">
+        <style>
+          .reveal { font-family: Nunito, system-ui, sans-serif; font-size: 30px; --r-link-color: #a11f25; --r-link-color-hover: #d73223; }
+          .reveal .slides { text-align: left; }
+          .reveal :is(h1, h2, h3) { font-family: inherit; font-weight: 700; }
+          .reveal h2 { font-size: 1.5em; margin-bottom: 0.4em; }
+          .reveal p { margin: 0.4em 0; }
+          .reveal div.sourceCode { margin: 0.4em 0; }
+          .reveal pre.sourceCode code { font-size: 0.85em; line-height: 1.35; max-height: none; }
+          .reveal table { font-size: 0.8em; }
+          .reveal.has-dark-background .slide-number, .reveal.has-dark-background .slide-number a { color: white; }
+          .reveal.has-dark-background .slide-menu-button { filter: brightness(0) invert(1); }
+          /* Cover in the style of the website */
+          .reveal #title-slide { color: white; text-align: left; }
+          .reveal #title-slide > * { max-width: 58%; margin-left: 0; text-align: left; }
+          .reveal #title-slide .title { margin: 0; color: white; font-size: 3.6em; font-weight: 800; line-height: 1.1; }
+          .reveal #title-slide .title::after { display: block; width: 200px; height: 20px; margin-top: 20px; background: white; mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3e%3cpath d='M10 .5 19 6 10 11.5 1 6z'/%3e%3c/svg%3e") left / 33.333px 20px; content: ""; }
+          .reveal #title-slide .subtitle { margin: 28px 0 0; color: white; font-size: 1.25em; }
+          .reveal #title-slide .quarto-title-authors { display: block; margin-top: 28px; }
+          .reveal #title-slide .quarto-title-author { padding: 0; }
+          .reveal #title-slide .quarto-title-author-name { color: rgb(255 255 255 / 80%); font-size: 0.9em; }
+          .reveal #title-slide::after { position: absolute; top: 50%; right: 0; width: 380px; height: 429px; transform: translateY(-50%); background: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 132 149' fill='white'%3e%3cpath opacity='.35' d='M66 0l19 11-19 11-19-11z'/%3e%3cpath opacity='.2' d='M66 25.4l19 11-19 11-19-11z'/%3e%3cpath opacity='.3' d='M66 50.8l19 11-19 11-19-11z'/%3e%3cpath opacity='.45' d='M66 76.2l19 11-19 11-19-11z'/%3e%3cpath opacity='.7' d='M66 101.6l19 11-19 11-19-11z'/%3e%3cpath opacity='.9' d='M66 127l19 11-19 11-19-11z'/%3e%3cpath opacity='.2' d='M44 12.7l19 11-19 11-19-11z'/%3e%3cpath opacity='.12' d='M44 38.1l19 11-19 11-19-11z'/%3e%3cpath opacity='.2' d='M44 63.5l19 11-19 11-19-11z'/%3e%3cpath opacity='.3' d='M44 88.9l19 11-19 11-19-11z'/%3e%3cpath opacity='.5' d='M44 114.3l19 11-19 11-19-11z'/%3e%3cpath opacity='.5' d='M88 12.7l19 11-19 11-19-11z'/%3e%3cpath opacity='.35' d='M88 38.1l19 11-19 11-19-11z'/%3e%3cpath opacity='.55' d='M88 63.5l19 11-19 11-19-11z'/%3e%3cpath opacity='.75' d='M88 88.9l19 11-19 11-19-11z'/%3e%3cpath opacity='1' d='M88 114.3l19 11-19 11-19-11z'/%3e%3cpath opacity='.1' d='M22 25.4l19 11-19 11-19-11z'/%3e%3cpath opacity='.15' d='M22 50.8l19 11-19 11-19-11z'/%3e%3cpath opacity='.12' d='M22 76.2l19 11-19 11-19-11z'/%3e%3cpath opacity='.25' d='M22 101.6l19 11-19 11-19-11z'/%3e%3cpath opacity='.7' d='M110 25.4l19 11-19 11-19-11z'/%3e%3cpath opacity='.5' d='M110 50.8l19 11-19 11-19-11z'/%3e%3cpath opacity='.8' d='M110 76.2l19 11-19 11-19-11z'/%3e%3cpath opacity='.95' d='M110 101.6l19 11-19 11-19-11z'/%3e%3cpath opacity='.08' d='M0 38.1l19 11-19 11-19-11z'/%3e%3cpath opacity='.12' d='M0 63.5l19 11-19 11-19-11z'/%3e%3cpath opacity='.1' d='M0 88.9l19 11-19 11-19-11z'/%3e%3cpath opacity='.6' d='M132 38.1l19 11-19 11-19-11z'/%3e%3cpath opacity='.9' d='M132 63.5l19 11-19 11-19-11z'/%3e%3cpath opacity='.7' d='M132 88.9l19 11-19 11-19-11z'/%3e%3c/svg%3e") center / contain no-repeat; content: ""; }
+        </style>
+execute:
+  echo: true
+---
+
+## Setup
+
+The images and captions used on all slides.
+
+```{r}
+library(pixture)
+
+ids <- c(
+  "572897", "7604425", "4666748", "4932184", "4210900", "3126574",
+  "167699", "1376201", "2437291", "1679772", "1183099", "1813513"
+)
+paths <- sprintf(
+  "https://images.pexels.com/photos/%1$s/pexels-photo-%1$s.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+  ids
+)
+captions <- c(
+  "Night", "Forest", "Shark", "Coconut trees", "Flowers", "Field",
+  "Mist", "Leaves", "Mountains", "Swamp", "Rainstorm", "Raindrops"
+)
+```
+
+Click on an image to open it in the lightbox. Set `h` and `w` so that the gallery fits the slide.
+
+# Layouts {background-color="#05122a"}
+
+## Grid
+
+The default layout. Equal cells that fill the width.
+
+```{r}
+pixgallery(paths, h = "140px", w = "220px")
+```
+
+## Fixed
+
+Cells with an exact size.
+
+```{r}
+pixgallery(paths[1:10], layout = "fixed", h = "170px", w = "170px")
+```
+
+## Mosaic
+
+A grid with some larger cells. `h` is the height of one row.
+
+```{r}
+pixgallery(paths[1:8], layout = "mosaic", h = "125px", w = "150px")
+```
+
+## Masonry
+
+Columns in which images keep their proportions.
+
+```{r}
+pixgallery(paths, layout = "masonry", w = "160px")
+```
+
+## Justified
+
+Rows of equal height with varying widths.
+
+```{r}
+pixgallery(paths[1:9], layout = "justified", h = "140px")
+```
+
+## Elastic
+
+One row in which images grow on hover.
+
+```{r}
+pixgallery(paths, layout = "elastic", h = "380px")
+```
+
+## Scroll
+
+One row that scrolls sideways.
+
+```{r}
+pixgallery(paths, layout = "scroll", h = "380px", w = "300px")
+```
+
+## Rhombus
+
+`h` sets the size of the shapes.
+
+```{r}
+pixgallery(paths[1:11], layout = "rhombus", h = "190px", gap = "4px")
+```
+
+## Hexagon
+
+```{r}
+pixgallery(paths[1:11], layout = "hexagon", h = "160px", gap = "4px", border_radius = "10px")
+```
+
+## Carousel
+
+A slider with touch and drag support.
+
+```{r}
+pixgallery(paths, layout = "carousel", h = "400px")
+```
+
+# Captions {background-color="#05122a"}
+
+## Caption over the image
+
+`caption_valign` can be `"top"`, `"center"` or `"bottom"`.
+
+```{r}
+pixgallery(paths[1:4], captions[1:4], "top", layout = "fixed", h = "110px", w = "250px")
+pixgallery(paths[1:4], captions[1:4], "center", layout = "fixed", h = "110px", w = "250px")
+pixgallery(paths[1:4], captions[1:4], "bottom", layout = "fixed", h = "110px", w = "250px")
+```
+
+## Caption below the image
+
+```{r}
+pixgallery(
+  paths[1:8],
+  caption = captions[1:8],
+  caption_valign = "below",
+  h = "140px",
+  w = "220px"
+)
+```
+
+## Caption alignment
+
+`caption_halign` can be `"left"`, `"center"` or `"right"`.
+
+```{r}
+pixgallery(
+  paths[1:6],
+  caption = captions[1:6],
+  caption_valign = "bottom",
+  caption_halign = "center",
+  layout = "fixed",
+  h = "170px",
+  w = "300px"
+)
+```
+
+## HTML and missing captions
+
+Captions can contain HTML, such as links. Use `NA` for images without a caption.
+
+```{r}
+pixgallery(
+  paths[1:3],
+  caption = c(
+    "<b>Night</b><br>Clear sky",
+    "<a href='https://en.wikipedia.org/wiki/Rainforest'>Rainforest</a>",
+    NA
+  ),
+  caption_valign = "bottom",
+  layout = "fixed",
+  h = "250px",
+  w = "300px"
+)
+```
+
+## Captions in other layouts
+
+```{r}
+pixgallery(
+  paths[1:11],
+  caption = captions[1:11],
+  caption_valign = "center",
+  caption_halign = "center",
+  layout = "hexagon",
+  h = "160px"
+)
+```
+
+# Links and lightbox {background-color="#05122a"}
+
+## Links
+
+`TRUE` opens the lightbox and `FALSE` does nothing. An address opens a web page. Use a list to mix them.
+
+```{r}
+pixgallery(
+  paths[1:3],
+  caption = c("Lightbox", "Web page", "No link"),
+  caption_valign = "bottom",
+  link = list(TRUE, "https://en.wikipedia.org/wiki/Rainforest", FALSE),
+  layout = "fixed",
+  h = "250px",
+  w = "300px"
+)
+```
+
+## Captions in the lightbox
+
+The lightbox uses `caption`, unless `caption_lightbox` has other text. Use `FALSE` for no captions.
+
+```{r}
+pixgallery(
+  paths[1:3],
+  caption = captions[1:3],
+  caption_valign = "bottom",
+  caption_lightbox = c(
+    "The night sky over the mountains",
+    "Through the dense rainforest",
+    "Swimming with a shark"
+  ),
+  layout = "fixed",
+  h = "200px",
+  w = "300px"
+)
+```
+
+## Lightbox options
+
+Options of [GLightbox](https://github.com/biati-digital/glightbox?tab=readme-ov-file#lightbox-options) are passed as a list.
+
+```{r}
+pixgallery(
+  paths[1:6],
+  lightbox = list(loop = TRUE, zoomable = FALSE, openEffect = "fade"),
+  h = "150px",
+  w = "300px"
+)
+```
+
+The arrow keys change the image while the lightbox is open, and the slide when it is closed.
+
+# Style {background-color="#05122a"}
+
+## Gap and border radius
+
+```{r}
+pixgallery(paths[1:8], gap = "15px", border_radius = "20px", h = "200px", w = "220px")
+```
+
+## Fit
+
+`fit = "contain"` shows the whole image.
+
+```{r}
+pixgallery(paths[1:4], h = "170px", w = "220px")
+pixgallery(paths[1:4], fit = "contain", h = "170px", w = "220px")
+```
+
+## Position
+
+`position` sets the part of the image that is shown.
+
+```{r}
+pixgallery(paths[3:6], position = "top", h = "150px", w = "220px")
+pixgallery(paths[3:6], position = "bottom", h = "150px", w = "220px")
+```
+
+## Shuffle
+
+The order changes each time the slides are loaded.
+
+```{r}
+pixgallery(
+  paths,
+  caption = captions,
+  caption_valign = "below",
+  shuffle = TRUE,
+  h = "80px",
+  w = "220px"
+)
+```
+
+## Carousel options
+
+Options of [Glider.js](https://nickpiscitelli.github.io/Glider.js/) are passed as a list.
+
+```{r}
+pixgallery(
+  paths,
+  caption = captions,
+  caption_valign = "bottom",
+  layout = "carousel",
+  h = "250px",
+  gap = "4px",
+  carousel = list(slidesToShow = 3, slidesToScroll = 3)
+)
+```
+
+## Dark slides {background-color="#05122a"}
+
+```{r}
+pixgallery(
+  paths[1:8],
+  caption = captions[1:8],
+  caption_valign = "below",
+  h = "140px",
+  w = "220px"
+)
+```
+
+# Figures and Shiny {background-color="#05122a"}
+
+## Figure
+
+`pixfigure()` shows single images with the caption below.
+
+```{r}
+pixfigure(paths[1], caption = "The night sky over the mountains", h = "360px")
+```
+
+## Figures in columns
+
+:::: {.columns}
+
+::: {.column width="50%"}
+```{r}
+pixfigure(
+  paths[2],
+  caption = "Forest",
+  h = "320px"
+)
+```
+:::
+
+::: {.column width="50%"}
+```{r}
+pixfigure(
+  paths[3],
+  caption = "Shark",
+  h = "320px"
+)
+```
+:::
+
+::::
+
+## Shiny
+
+```{r}
+#| eval: false
+library(shiny)
+
+ui <- fluidPage(
+  selectInput("layout", "Layout", c("grid", "mosaic", "carousel")),
+  pixgalleryOutput("gallery")
+)
+
+server <- function(input, output) {
+  output$gallery <- renderPixgallery({
+    pixgallery(paths, layout = input$layout)
+  })
+}
+
+shinyApp(ui, server)
+```
+
+`launchApp()` starts a demo app.
+
+## More
+
+- [Website](https://royfrancis.github.io/pixture) with all options and more examples
+- [Playground](https://royfrancis.github.io/pixture/articles/playground.html) to try the options in the browser
+- [Source code](https://github.com/royfrancis/pixture) on GitHub
+
+Images from [Pexels](https://www.pexels.com/).

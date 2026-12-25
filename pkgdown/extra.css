@@ -1,18 +1,13 @@
-/* Extra CSS */
+/* Styles of the website */
 
-/* Wrap code rather than scroll */
-pre {
-  white-space: pre-wrap;
-}
+/* Colors ------------------------------------------------------------------- */
 
-/* Navbar -------------------------------------------------------------------- */
-
-/* pkgdown navbar */
-
-.navbar {
-  border-color: transparent;
-  background: -o-linear-gradient(
-    330deg,
+:root {
+  --bs-body-font-family: Nunito, system-ui, sans-serif;
+  --bs-font-monospace: "Fira Mono", ui-monospace, Menlo, Consolas, monospace;
+  --px-navy: #05122a;
+  --px-gradient: linear-gradient(
+    90deg,
     hsl(221deg 79% 9%) 0%,
     hsl(214deg 77% 13%) 5%,
     hsl(210deg 74% 16%) 11%,
@@ -27,84 +22,80 @@ pre {
     hsl(41deg 100% 58%) 98%,
     hsl(52deg 95% 61%) 100%
   );
-  background: linear-gradient(
-    120deg,
-    hsl(221deg 79% 9%) 0%,
-    hsl(214deg 77% 13%) 5%,
-    hsl(210deg 74% 16%) 11%,
-    hsl(206deg 74% 19%) 20%,
-    hsl(264deg 34% 31%) 31%,
-    hsl(327deg 62% 32%) 43%,
-    hsl(357deg 68% 38%) 56%,
-    hsl(5deg 63% 46%) 67%,
-    hsl(12deg 74% 53%) 78%,
-    hsl(17deg 99% 60%) 86%,
-    hsl(30deg 100% 58%) 93%,
-    hsl(41deg 100% 58%) 98%,
-    hsl(52deg 95% 61%) 100%
-  );
+  --px-link: #a11f25;
+  --px-link-hover: #d73223;
+  --px-soft: #5a6478;
+  --px-line: #dfe3ea;
+  --px-surface: #f5f7fa;
 }
 
-.navbar .navbar-nav > li > a,
-.navbar-default .navbar-nav > .open > a, 
-.dropdown-menu > li > a, 
-.dropdown-menu > .active > a,
-.dropdown-menu > li > a:visited, 
-.dropdown-menu > .active > a:visited {
-    color: white;
-    background-color: transparent;
+[data-bs-theme="light"] {
+  --bs-body-color: #1a2436;
+  --bs-border-color: var(--px-line);
 }
 
-.dropdown-menu > li > a {
-  background-color: transparent;
+[data-bs-theme="dark"] {
+  color-scheme: dark;
+  --bs-primary: #e5534b;
+  --px-link: #ff9d94;
+  --px-link-hover: #ffc4be;
+  --px-soft: #a5afc2;
+  --px-line: #29344a;
+  --px-surface: #151f33;
+  --bs-body-bg: #0c1424;
+  --bs-body-color: #e2e7f0;
+  --bs-border-color: var(--px-line);
 }
 
-.navbar .navbar-nav > li > a:hover,
-.navbar .navbar-nav > li > a:focus,
-.navbar .navbar-nav > .active > a:hover,
-.navbar .navbar-nav > .active > a:focus,
-.navbar-default .navbar-nav > .open > a:hover,
-.navbar-default .navbar-nav > .open > a:focus,
-.dropdown-menu > li > a:hover,
-.dropdown-menu > li > a:focus,
-.dropdown-menu > .active > a:hover,
-.dropdown-menu > .active > a:focus {
-  color: white;
-  background-color: transparent;
-  filter: brightness(80%);
-;
+/* Text --------------------------------------------------------------------- */
+
+h1,
+h2,
+h3 {
+  font-weight: 700;
 }
 
-.dropdown-menu {
-  background-image: -o-linear-gradient(
-    335deg,
-    hsl(221deg 79% 9%) 0%,
-    hsl(217deg 79% 10%) 7%,
-    hsl(215deg 78% 12%) 16%,
-    hsl(214deg 77% 13%) 28%,
-    hsl(212deg 76% 14%) 41%,
-    hsl(211deg 75% 15%) 55%,
-    hsl(210deg 74% 16%) 69%,
-    hsl(208deg 74% 17%) 82%,
-    hsl(207deg 74% 18%) 92%,
-    hsl(206deg 74% 19%) 100%
-  );
-  background-image: linear-gradient(
-    115deg,
-    hsl(221deg 79% 9%) 0%,
-    hsl(217deg 79% 10%) 7%,
-    hsl(215deg 78% 12%) 16%,
-    hsl(214deg 77% 13%) 28%,
-    hsl(212deg 76% 14%) 41%,
-    hsl(211deg 75% 15%) 55%,
-    hsl(210deg 74% 16%) 69%,
-    hsl(208deg 74% 17%) 82%,
-    hsl(207deg 74% 18%) 92%,
-    hsl(206deg 74% 19%) 100%
-  );
+main h2 {
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
 }
 
-/* Buttons and Links -------------------------------------------------------- */
+main h3 {
+  margin-top: 2rem;
+  margin-bottom: 0.75rem;
+}
+
+.container .page-header {
+  min-height: 0;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+
+.page-header h1 {
+  font-size: 2.5rem;
+}
+
+/* A row of tiles as in the logo */
+.page-header h1::after {
+  display: block;
+  width: 7.5rem;
+  height: 0.75rem;
+  margin-top: 0.75rem;
+  background: var(--px-gradient) right / 135% 100%;
+  mask: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 12'%3e%3cpath d='M10 .5 19 6 10 11.5 1 6z'/%3e%3c/svg%3e") left / 1.25rem 0.75rem;
+  content: "";
+}
+
+.page-header .subtitle {
+  margin-top: 0.75rem;
+  color: var(--px-soft);
+  font-size: 1.2rem;
+}
+
+main ul > li::marker {
+  color: var(--px-link);
+}
 
 a,
 a:visited,
@@ -112,7 +103,14 @@ code a,
 code a:visited,
 pre a,
 pre a:visited {
-  color: #a11f25;
+  color: var(--px-link);
+}
+
+main a,
+aside a,
+footer a {
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
 }
 
 a:hover,
@@ -124,16 +122,261 @@ code a:active,
 pre a:hover,
 pre a:focus,
 pre a:active {
-  color: #d73223;
+  color: var(--px-link-hover);
   text-decoration: underline;
 }
 
-a.navbar-brand {
-  color: white;
+:focus-visible {
+  outline: 2px solid var(--px-link-hover);
+  outline-offset: 2px;
+}
+
+/* Code --------------------------------------------------------------------- */
+
+/* Wrap code rather than scroll */
+pre {
+  white-space: pre-wrap;
+}
+
+pre,
+div.sourceCode pre {
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--px-line);
+  border-radius: 0.5rem;
+  background-color: var(--px-surface);
+}
+
+:not(pre) > code {
+  background-color: var(--px-surface);
 }
 
 /* Table -------------------------------------------------------------------- */
 
 table td {
   padding: 0.3rem !important;
+}
+
+main .table > thead th {
+  padding: 0.5rem 0.3rem;
+  color: var(--px-soft);
+  font-size: 0.875rem;
+  font-weight: 700;
+  text-transform: none;
+  border-bottom: 2px solid var(--px-line);
+}
+
+main .table > tbody > tr:hover > * {
+  --bs-table-bg-state: var(--px-surface);
+}
+
+/* Navbar ------------------------------------------------------------------- */
+
+/* The navbar and its menus look the same in light and dark mode */
+.navbar {
+  border: 0;
+  background: var(--px-gradient);
+}
+
+a.navbar-brand,
+a.navbar-brand:hover,
+a.navbar-brand:focus,
+.navbar .nav-link,
+.navbar .nav-link:hover,
+.navbar .nav-link:focus,
+.navbar .nav-link.show {
+  color: white;
+}
+
+.navbar-brand {
+  font-weight: 700;
+}
+
+.navbar .nav-link {
+  font-size: 1.0625rem;
+}
+
+.navbar :is(.nav-link, .form-control) {
+  box-shadow: none;
+}
+
+.navbar .nav-item {
+  margin-inline: 0.125rem;
+}
+
+/* The menu is replaced with a button in extra.js */
+#dropdown-lightswitch::after {
+  display: none;
+}
+
+@media (min-width: 992px) {
+  /* GitHub and light switch */
+  .navbar .navbar-nav:last-child .nav-link {
+    padding-inline: 0.5rem;
+  }
+
+  .navbar .navbar-nav:last-child .nav-item:last-child {
+    margin-right: 0;
+  }
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link:focus-visible,
+.navbar .nav-link.show,
+.navbar .active > .nav-link {
+  background-color: rgb(255 255 255 / 15%);
+}
+
+.navbar .nav-text.text-muted {
+  color: rgb(255 255 255 / 75%) !important;
+}
+
+.navbar .form-control {
+  color: white;
+  border-color: rgb(255 255 255 / 30%);
+  background-color: rgb(5 18 42 / 45%);
+}
+
+.navbar .form-control::placeholder {
+  color: rgb(255 255 255 / 80%);
+}
+
+.navbar .navbar-toggler {
+  border-color: rgb(255 255 255 / 60%);
+  background-color: rgb(5 18 42 / 45%);
+}
+
+.navbar .navbar-toggler-icon {
+  filter: brightness(0) invert(1);
+}
+
+.dropdown-menu {
+  max-height: calc(100vh - 6rem);
+  border: 1px solid rgb(255 255 255 / 15%);
+  background: var(--px-navy);
+}
+
+.dropdown-menu > li:first-child > .dropdown-divider {
+  display: none;
+}
+
+.dropdown-divider {
+  border-color: rgb(255 255 255 / 20%);
+}
+
+.dropdown-menu .dropdown-item {
+  color: white;
+}
+
+.dropdown-menu .dropdown-header {
+  color: rgb(255 255 255 / 65%);
+}
+
+.dropdown-menu .dropdown-item:hover,
+.dropdown-menu .dropdown-item:focus,
+.dropdown-menu .dropdown-item.active {
+  color: white;
+  text-decoration: none;
+  background-color: rgb(255 255 255 / 15%);
+}
+
+/* Page and sidebar --------------------------------------------------------- */
+
+.row > main,
+.row > aside {
+  padding-top: 1.5rem;
+}
+
+aside h2 {
+  margin-top: 1.5rem;
+  color: var(--px-soft);
+  font-size: 1rem;
+}
+
+/* Below the navbar when the page is scrolled */
+#toc {
+  top: 4.5rem;
+}
+
+#toc > .nav a.nav-link {
+  margin-bottom: 0;
+  padding-block: 0.1rem;
+  color: var(--px-soft);
+  font-size: 0.875rem;
+}
+
+#toc > .nav a.nav-link:hover {
+  color: var(--px-link);
+}
+
+#toc > .nav a.nav-link.active {
+  color: var(--px-link);
+  background-color: var(--px-surface);
+}
+
+/* Home page ---------------------------------------------------------------- */
+
+/* The description below the badges */
+.template-home main .page-header + p + p {
+  font-size: 1.2rem;
+}
+
+/* The drawing is black on white. This makes it light on the dark page */
+[data-bs-theme="dark"] .template-home main p > img {
+  filter: invert(1);
+  mix-blend-mode: screen;
+}
+
+/* The logo is above the links. Its title is only for screen readers */
+.template-home .hex-logo h2 {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.template-home .hex-logo :is(ul, li, p) {
+  margin: 0;
+}
+
+.pixture-logo {
+  display: block;
+  width: 10rem;
+  height: auto;
+  margin: 1.25rem 0 2rem;
+  filter: drop-shadow(0 0.5rem 0.75rem rgb(5 18 42 / 20%));
+  transition: transform 0.4s ease-out, filter 0.4s ease-out;
+}
+
+.pixture-logo:hover {
+  filter: drop-shadow(0 0.75rem 1.25rem rgb(5 18 42 / 30%));
+  transform: rotate(-2deg) scale(1.05);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pixture-logo {
+    transition: none;
+  }
+
+  .pixture-logo:hover {
+    transform: none;
+  }
+}
+
+/* Footer ------------------------------------------------------------------- */
+
+footer {
+  color: var(--px-soft);
+  border-top: 1px solid var(--px-line);
+}
+
+/* Widgets ------------------------------------------------------------------ */
+
+/* pkgdown inverts the colors of widgets and images, but pixture works on dark pages as it is */
+[data-bs-theme="dark"] .pixgallery.html-widget,
+[data-bs-theme="dark"] .pixfigure.html-widget,
+[data-bs-theme="dark"] [class*="pixgallery-"] img,
+[data-bs-theme="dark"] .pixfigure.html-widget img {
+  filter: none;
 }
